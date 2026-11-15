@@ -90,7 +90,7 @@ export const translations: Record<Language, Translation> = {
     lumaDescription:
       "Demonstracyjny sklep z biżuterią: katalog z API, wyszukiwanie i filtry, warianty produktów, wybór ilości, trwały koszyk oraz formularz zamówienia z dostawą i walidacją.",
     lumaNote:
-      "Publiczne demo. Zatwierdzenie zamówienia jest lokalną symulacją — bez prawdziwej sprzedaży i płatności. Zdjęcia produktów wygenerowano przez AI.",
+      "Publiczne demo. Interfejs aplikacji jest w języku polskim. Zatwierdzenie zamówienia jest lokalną symulacją — bez prawdziwej sprzedaży i płatności. Zdjęcia produktów wygenerowano przez AI.",
     lumaContribution:
       "Frontend rozwijam w ramach prowadzonej nauki, z wymaganiami, wskazówkami i review AI. Backend oraz wdrożenie przygotowano z pomocą AI. Repozytorium pokazuje rozwój projektu i testy.",
     backProjects: "Wróć do projektów",
@@ -197,7 +197,7 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
     lumaDescription:
       "Een demonstratiewinkel voor sieraden: een API-catalogus, zoeken en filters, productvarianten, aantallen, een bewaard winkelmandje en een bestelformulier met bezorging en validatie.",
     lumaNote:
-      "Publieke demo. Bestellen is een lokale simulatie, zonder echte verkoop of betalingen. De productafbeeldingen zijn met AI gegenereerd.",
+      "Publieke demo. De applicatie-interface is in het Pools. Bestellen is een lokale simulatie, zonder echte verkoop of betalingen. De productafbeeldingen zijn met AI gegenereerd.",
     lumaContribution:
       "Ik ontwikkel de frontend tijdens een begeleid leertraject, met specificaties, aanwijzingen en AI-review. De backend en het deployment zijn met AI-ondersteuning voorbereid. De repository toont de ontwikkeling en tests.",
     backProjects: "Terug naar projecten",
@@ -303,7 +303,7 @@ I work with forms, interface state and APIs, and check how things work through m
     lumaDescription:
       "A demonstration jewellery shop with an API catalog, search and filters, product variants, quantity selection, a persistent cart, and a checkout form with delivery options and validation.",
     lumaNote:
-      "Public demo. Checkout is a local simulation, with no real sales or payments. Product images were generated with AI.",
+      "Public demo. The application interface is in Polish. Checkout is a local simulation, with no real sales or payments. Product images were generated with AI.",
     lumaContribution:
       "I develop the frontend through guided learning, using specifications, hints and AI review. The backend and deployment were prepared with AI assistance. The repository shows the project's development and tests.",
     backProjects: "Back to projects",
