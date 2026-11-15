@@ -99,3 +99,21 @@ test('both project views link to the live HTTPS demo in a separate tab', () => {
   }
   for (const texts of Object.values(translations)) assert.ok(texts.demoLink.trim());
 });
+
+test('home presents Luma with public demo, code and translated scope', () => {
+  const home = read('./src/pages/HomePage.tsx');
+  assert.ok(home.includes('<LumaProjectCard language={prop.language} />'));
+  const source = read('./src/components/LumaProjectCard.tsx');
+  assert.ok(source.includes('Luma Studio'));
+  const links = [...source.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0]);
+  for (const url of ['https://luma.szymon-michalek.dev', 'https://github.com/Syntholx/luma-studio']) {
+    const link = links.find((item) => item.includes(`href="${url}"`));
+    assert.ok(link, url);
+    assert.match(link, /target="_blank"/);
+    assert.match(link, /rel="noopener noreferrer"/);
+  }
+  for (const key of ['lumaDescription', 'lumaNote', 'lumaContribution']) {
+    assert.ok(source.includes(`{texts.${key}}`));
+    for (const texts of Object.values(translations)) assert.ok(texts[key].trim());
+  }
+});

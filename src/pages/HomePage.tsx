@@ -1,4 +1,5 @@
 import { ProjectCard } from "../components/ProjectCard";
+import { LumaProjectCard } from "../components/LumaProjectCard";
 import { Language } from "../i118n/translations";
 import { translations } from "../i118n/translations";
 import { useState } from "react";
@@ -41,7 +42,10 @@ export function HomePage(prop: { language: Language }) {
       </section>
       <section id="projekty" className="border-t border-[var(--border)] py-12">
         <h2 className="mb-6 text-[28px] font-semibold">{texts.projects}</h2>
-        <ProjectCard language={prop.language} />
+        <div className="grid gap-6 md:grid-cols-2">
+          <ProjectCard language={prop.language} />
+          <LumaProjectCard language={prop.language} />
+        </div>
       </section>
       <section id="kontakt" className="border-t border-[var(--border)] py-12">
         <h2 className="text-[28px] font-semibold">{texts.contact}</h2>

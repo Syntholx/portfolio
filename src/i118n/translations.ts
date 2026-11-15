@@ -20,6 +20,9 @@ type Translation = {
   projectDescription: string;
   projectLink: string;
   projectNote: string;
+  lumaDescription: string;
+  lumaNote: string;
+  lumaContribution: string;
   backProjects: string;
   codeLink: string;
   demoLink: string;
@@ -84,6 +87,12 @@ export const translations: Record<Language, Translation> = {
       "Aplikacja do zgłaszania problemów i obsługi zgłoszeń przez pracowników wsparcia.",
     projectLink: "Poznaj projekt",
     projectNote: "Projekt edukacyjny. Publiczne demo z kontami Użytkownik i Support.",
+    lumaDescription:
+      "Demonstracyjny sklep z biżuterią: katalog z API, wyszukiwanie i filtry, warianty produktów, wybór ilości, trwały koszyk oraz formularz zamówienia z dostawą i walidacją.",
+    lumaNote:
+      "Publiczne demo. Zatwierdzenie zamówienia jest lokalną symulacją — bez prawdziwej sprzedaży i płatności. Zdjęcia produktów wygenerowano przez AI.",
+    lumaContribution:
+      "Frontend rozwijam w ramach prowadzonej nauki, z wymaganiami, wskazówkami i review AI. Backend oraz wdrożenie przygotowano z pomocą AI. Repozytorium pokazuje rozwój projektu i testy.",
     backProjects: "Wróć do projektów",
     codeLink: "Zobacz kod i dokumentację",
     demoLink: "Uruchom demo",
@@ -185,6 +194,12 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
       "Een applicatie om problemen te melden en supporttickets te behandelen.",
     projectLink: "Bekijk het project",
     projectNote: "Leerproject. Publieke demo met accounts voor gebruiker en support.",
+    lumaDescription:
+      "Een demonstratiewinkel voor sieraden: een API-catalogus, zoeken en filters, productvarianten, aantallen, een bewaard winkelmandje en een bestelformulier met bezorging en validatie.",
+    lumaNote:
+      "Publieke demo. Bestellen is een lokale simulatie, zonder echte verkoop of betalingen. De productafbeeldingen zijn met AI gegenereerd.",
+    lumaContribution:
+      "Ik ontwikkel de frontend tijdens een begeleid leertraject, met specificaties, aanwijzingen en AI-review. De backend en het deployment zijn met AI-ondersteuning voorbereid. De repository toont de ontwikkeling en tests.",
     backProjects: "Terug naar projecten",
     codeLink: "Bekijk code en documentatie",
     demoLink: "Open de demo",
@@ -285,6 +300,12 @@ I work with forms, interface state and APIs, and check how things work through m
       "An application for reporting problems and managing support tickets.",
     projectLink: "Explore the project",
     projectNote: "Learning project. Public demo with user and support accounts.",
+    lumaDescription:
+      "A demonstration jewellery shop with an API catalog, search and filters, product variants, quantity selection, a persistent cart, and a checkout form with delivery options and validation.",
+    lumaNote:
+      "Public demo. Checkout is a local simulation, with no real sales or payments. Product images were generated with AI.",
+    lumaContribution:
+      "I develop the frontend through guided learning, using specifications, hints and AI review. The backend and deployment were prepared with AI assistance. The repository shows the project's development and tests.",
     backProjects: "Back to projects",
     codeLink: "View code and documentation",
     demoLink: "Launch demo",

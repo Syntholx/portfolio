@@ -1,7 +1,7 @@
 # Portfolio Szymona Michałka
 
 Portfolio w React i TypeScript prezentujące naukę frontendu oraz projekt
-Support Ticket Manager. Strona ma wersje PL, NL i EN, jasny i ciemny motyw
+Support Ticket Manager oraz Luma Studio. Strona ma wersje PL, NL i EN, jasny i ciemny motyw
 oraz responsywny układ. Wybór języka i motywu jest zapisywany w localStorage.
 Przy pierwszym wejściu strona korzysta z języka przeglądarki i motywu systemowego;
 dla języków innych niż PL/NL/EN wybierany jest polski.
@@ -12,6 +12,8 @@ React, TypeScript, React Router, Vite i Tailwind CSS.
 
 - `src/pages/` — strona główna, opis autora, prezentacja TSM i widok nieznanej trasy.
 - `src/components/` — wspólny nagłówek, stopka, karta projektu i przełącznik motywu.
+- `src/components/LumaProjectCard.tsx` — karta Lumy z opisem PL/NL/EN, publicznym
+  demo i kodem. Checkout Lumy jest symulacją; wkład i wsparcie AI opisano jawnie.
 - `src/i118n/translations.ts` — treści w trzech językach.
 - `src/styles.css` — Tailwind i zmienne kolorów obu motywów.
 - `public/images/tsm/` — trzy zrzuty aplikacji na fikcyjnych danych.
