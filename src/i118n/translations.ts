@@ -53,14 +53,6 @@ type Translation = {
   homeMeta: string;
   aboutMeta: string;
   projectMeta: string;
-  galleryTitle: string;
-  galleryNote: string;
-  galleryListCaption: string;
-  galleryListAlt: string;
-  galleryDetailsCaption: string;
-  galleryDetailsAlt: string;
-  galleryArchiveCaption: string;
-  galleryArchiveAlt: string;
 };
 
 export const translations: Record<Language, Translation> = {
@@ -90,7 +82,7 @@ export const translations: Record<Language, Translation> = {
     lumaDescription:
       "Demonstracyjny sklep z biżuterią: katalog z API, wyszukiwanie i filtry, warianty produktów, wybór ilości, trwały koszyk oraz formularz zamówienia z dostawą i walidacją.",
     lumaNote:
-      "Publiczne demo. Interfejs aplikacji jest w języku polskim. Zatwierdzenie zamówienia jest lokalną symulacją — bez prawdziwej sprzedaży i płatności. Zdjęcia produktów wygenerowano przez AI.",
+      "Publiczne demo. Zamówienia demonstracyjne są obsługiwane przez API — bez prawdziwej sprzedaży i płatności. Zdjęcia produktów wygenerowano przez AI.",
     lumaContribution:
       "Frontend rozwijam w ramach prowadzonej nauki, z wymaganiami, wskazówkami i review AI. Backend oraz wdrożenie przygotowano z pomocą AI. Repozytorium pokazuje rozwój projektu i testy.",
     backProjects: "Wróć do projektów",
@@ -161,16 +153,6 @@ export const translations: Record<Language, Translation> = {
       "Poznaj Szymona Michałka: rozwój frontendowy, React, TypeScript i sposób pracy nad aplikacjami.",
     projectMeta:
       "Support Ticket Manager — interfejs React i TypeScript, obsługa zgłoszeń, role użytkownika i Support oraz testy.",
-    galleryTitle: "Podgląd aplikacji",
-    galleryNote:
-      "Zrzuty przedstawiają polską wersję interfejsu. Kliknij obraz, aby otworzyć go w pełnym rozmiarze.",
-    galleryListCaption: "Lista aktywnych zgłoszeń użytkownika",
-    galleryListAlt: "Lista zgłoszeń z oznaczeniami statusów i priorytetów",
-    galleryDetailsCaption: "Szczegóły zgłoszenia i operacje Supportu",
-    galleryDetailsAlt:
-      "Widok szczegółów zgłoszenia z opisem, zmianą priorytetu i przyciskiem zamknięcia",
-    galleryArchiveCaption: "Archiwum zamkniętych zgłoszeń",
-    galleryArchiveAlt: "Lista zamkniętych zgłoszeń z ich priorytetami",
   },
   nl: {
     projects: "Projecten",
@@ -197,7 +179,7 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
     lumaDescription:
       "Een demonstratiewinkel voor sieraden: een API-catalogus, zoeken en filters, productvarianten, aantallen, een bewaard winkelmandje en een bestelformulier met bezorging en validatie.",
     lumaNote:
-      "Publieke demo. De applicatie-interface is in het Pools. Bestellen is een lokale simulatie, zonder echte verkoop of betalingen. De productafbeeldingen zijn met AI gegenereerd.",
+      "Publieke demo. De API verwerkt demonstratiebestellingen, zonder echte verkoop of betalingen. De productafbeeldingen zijn met AI gegenereerd.",
     lumaContribution:
       "Ik ontwikkel de frontend tijdens een begeleid leertraject, met specificaties, aanwijzingen en AI-review. De backend en het deployment zijn met AI-ondersteuning voorbereid. De repository toont de ontwikkeling en tests.",
     backProjects: "Terug naar projecten",
@@ -267,16 +249,6 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
       "Maak kennis met Szymon Michałek: frontendontwikkeling, React, TypeScript en zijn werkwijze.",
     projectMeta:
       "Support Ticket Manager — een React- en TypeScript-interface met tickets, gebruikers- en Supportrollen en tests.",
-    galleryTitle: "Applicatievoorbeeld",
-    galleryNote:
-      "De schermafbeeldingen tonen de Poolse interface. Klik op een afbeelding om deze op volledige grootte te bekijken.",
-    galleryListCaption: "Actieve tickets van de gebruiker",
-    galleryListAlt: "Ticketlijst met status- en prioriteitslabels",
-    galleryDetailsCaption: "Ticketdetails en acties voor supportmedewerkers",
-    galleryDetailsAlt:
-      "Ticketdetails met een beschrijving, prioriteitskeuze en sluitknop",
-    galleryArchiveCaption: "Archief van gesloten tickets",
-    galleryArchiveAlt: "Lijst van gesloten tickets met hun prioriteiten",
   },
   en: {
     projects: "Projects",
@@ -303,7 +275,7 @@ I work with forms, interface state and APIs, and check how things work through m
     lumaDescription:
       "A demonstration jewellery shop with an API catalog, search and filters, product variants, quantity selection, a persistent cart, and a checkout form with delivery options and validation.",
     lumaNote:
-      "Public demo. The application interface is in Polish. Checkout is a local simulation, with no real sales or payments. Product images were generated with AI.",
+      "Public demo. The API handles demo orders, with no real sales or payments. Product images were generated with AI.",
     lumaContribution:
       "I develop the frontend through guided learning, using specifications, hints and AI review. The backend and deployment were prepared with AI assistance. The repository shows the project's development and tests.",
     backProjects: "Back to projects",
@@ -374,15 +346,5 @@ I work with forms, interface state and APIs, and check how things work through m
       "Meet Szymon Michałek: frontend development, React, TypeScript and his approach to building applications.",
     projectMeta:
       "Support Ticket Manager — a React and TypeScript interface with tickets, user and Support roles, and tests.",
-    galleryTitle: "Application preview",
-    galleryNote:
-      "The screenshots show the Polish interface. Click an image to view it at full size.",
-    galleryListCaption: "User’s active tickets",
-    galleryListAlt: "Ticket list with status and priority badges",
-    galleryDetailsCaption: "Ticket details and support actions",
-    galleryDetailsAlt:
-      "Ticket details with a description, priority selector and close button",
-    galleryArchiveCaption: "Closed ticket archive",
-    galleryArchiveAlt: "List of closed tickets with their priorities",
   },
 };

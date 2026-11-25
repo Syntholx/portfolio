@@ -28,26 +28,12 @@ test('PL, NL and EN have matching keys and non-empty nested text', () => {
   }
 });
 
-test('gallery links three existing PNGs with translated descriptions', () => {
-  const source = read('./src/pages/TsmProjectPage.tsx');
-  const figures = [...source.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)];
-  assert.equal(figures.length, 3);
-  const expected = [['list', 'List'], ['details', 'Details'], ['archive', 'Archive']];
-  for (const [index, [filename, key]] of expected.entries()) {
-    const figure = figures[index][1];
-    const path = `/images/tsm/tsm-ticket-${filename}.png`;
-    assert.ok(figure.includes(`href="${path}"`));
-    assert.ok(figure.includes(`src="${path}"`));
-    assert.ok(figure.includes(`alt={texts.gallery${key}Alt}`));
-    assert.ok(figure.includes(`{texts.gallery${key}Caption}`));
-    assert.match(figure, /target="_blank"/);
-    assert.match(figure, /rel="noopener noreferrer"/);
-    const original = readFileSync(new URL(`./public${path}`, import.meta.url));
-    assert.equal(original.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-    assert.deepEqual(readFileSync(new URL(`./dist${path}`, import.meta.url)), original);
+test('retired Polish TSM screenshots are absent', () => {
+  assert.ok(!read('./src/pages/TsmProjectPage.tsx').includes('/images/tsm/'));
+  for (const image of ['list', 'details', 'archive']) {
+    assert.ok(!exists(`./public/images/tsm/tsm-ticket-${image}.png`));
+    assert.ok(!exists(`./dist/images/tsm/tsm-ticket-${image}.png`));
   }
-  assert.ok(source.includes('{texts.galleryTitle}'));
-  assert.ok(source.includes('{texts.galleryNote}'));
 });
 
 test('React declares home, about, project and fallback routes', () => {
