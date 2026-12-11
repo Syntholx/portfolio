@@ -80,7 +80,7 @@ export const translations: Record<Language, Translation> = {
     projectLink: "Poznaj projekt",
     projectNote: "Projekt edukacyjny. Publiczne demo z kontami Użytkownik i Support.",
     lumaDescription:
-      "Demonstracyjny sklep z biżuterią: katalog z API, wyszukiwanie i filtry, warianty produktów, wybór ilości, trwały koszyk oraz formularz zamówienia z dostawą i walidacją.",
+      "Demonstracyjny sklep z biżuterią zbudowany w Next.js i TypeScripcie. Możesz przeglądać i filtrować katalog, zamówić jako gość lub zalogować się, aby zapisać adres i zobaczyć historię swoich zamówień.",
     lumaNote:
       "Publiczne demo. Zamówienia demonstracyjne są obsługiwane przez API — bez prawdziwej sprzedaży i płatności. Zdjęcia produktów wygenerowano przez AI.",
     lumaContribution:
@@ -177,7 +177,7 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
     projectLink: "Bekijk het project",
     projectNote: "Leerproject. Publieke demo met accounts voor gebruiker en support.",
     lumaDescription:
-      "Een demonstratiewinkel voor sieraden: een API-catalogus, zoeken en filters, productvarianten, aantallen, een bewaard winkelmandje en een bestelformulier met bezorging en validatie.",
+      "Een demojuwelierswinkel gebouwd met Next.js en TypeScript. Bezoekers kunnen de catalogus doorzoeken en filteren, als gast bestellen of inloggen om een adres op te slaan en hun eigen bestellingen te bekijken.",
     lumaNote:
       "Publieke demo. De API verwerkt demonstratiebestellingen, zonder echte verkoop of betalingen. De productafbeeldingen zijn met AI gegenereerd.",
     lumaContribution:
@@ -273,7 +273,7 @@ I work with forms, interface state and APIs, and check how things work through m
     projectLink: "Explore the project",
     projectNote: "Learning project. Public demo with user and support accounts.",
     lumaDescription:
-      "A demonstration jewellery shop with an API catalog, search and filters, product variants, quantity selection, a persistent cart, and a checkout form with delivery options and validation.",
+      "A demo jewellery shop built with Next.js and TypeScript. Visitors can search and filter the catalogue, check out as a guest, or sign in to save an address and view their own order history.",
     lumaNote:
       "Public demo. The API handles demo orders, with no real sales or payments. Product images were generated with AI.",
     lumaContribution:

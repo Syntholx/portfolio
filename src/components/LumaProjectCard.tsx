@@ -16,7 +16,7 @@ export function LumaProjectCard(props: { language: Language }) {
         <li>React</li>
         <li>TypeScript</li>
         <li>Tailwind CSS</li>
-        <li>ASP.NET Core</li>
+        <li>Next.js</li>
         <li>Vitest</li>
         <li>Docker</li>
       </ul>
