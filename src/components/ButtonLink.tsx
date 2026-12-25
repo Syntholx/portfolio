@@ -4,6 +4,8 @@ export type ButtonLinkProps = {
   href: string;
   variant: "primary" | "secondary";
   children: ReactNode;
+  openInNewTab?: boolean;
+  className?: string;
 };
 
 export function ButtonLink(props: ButtonLinkProps) {
@@ -14,7 +16,12 @@ export function ButtonLink(props: ButtonLinkProps) {
       ? "bg-primary text-on-accent border-transparent hover:bg-primary-hover"
       : "border-primary text-heading hover:bg-primary-hover hover:text-on-accent";
   return (
-    <a className={`${baseClasses} ${variantClasses}`} href={props.href}>
+    <a
+      className={`${baseClasses} ${variantClasses} ${props.className ?? ""}`}
+      href={props.href}
+      target={props.openInNewTab ? "_blank" : undefined}
+      rel={props.openInNewTab ? "noopener noreferrer" : undefined}
+    >
       {props.children}
     </a>
   );

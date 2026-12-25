@@ -61,6 +61,7 @@ type Translation = {
   lumaStoreAlt: string;
   lumaAdminAlt: string;
   lumaOrderAlt: string;
+  tsmDashboardAlt: string;
 };
 
 export const translations: Record<Language, Translation> = {
@@ -170,6 +171,7 @@ export const translations: Record<Language, Translation> = {
     lumaStoreAlt: "Strona główna sklepu Luma Studio",
     lumaAdminAlt: "Panel administratora ze statystykami sklepu",
     lumaOrderAlt: "Szczegóły zamówienia z podsumowaniem kosztów",
+    tsmDashboardAlt: "Lista zgłoszeń ze statusami i priorytetami",
   },
   nl: {
     projects: "Projecten",
@@ -277,6 +279,8 @@ export const translations: Record<Language, Translation> = {
     lumaStoreAlt: "Homepage van Luma Studio",
     lumaAdminAlt: "Beheerdersdashboard met winkelstatistieken",
     lumaOrderAlt: "Bestelgegevens met kostenoverzicht",
+    tsmDashboardAlt:
+      "Overzicht van supporttickets met statussen en prioriteiten",
   },
   en: {
     projects: "Projects",
@@ -384,5 +388,6 @@ export const translations: Record<Language, Translation> = {
     lumaStoreAlt: "Luma Studio storefront",
     lumaAdminAlt: "Admin dashboard with store statistics",
     lumaOrderAlt: "Order details with cost breakdown",
+    tsmDashboardAlt: "Support tickets with statuses and priorities",
   },
 };

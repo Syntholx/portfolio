@@ -1,14 +1,15 @@
 import { ProjectCard } from "../components/ProjectCard";
-import { LumaProjectCard } from "../components/LumaProjectCard";
 import { Language } from "../i118n/translations";
 import { translations } from "../i118n/translations";
 import { useState } from "react";
 import { Hero } from "../components/Hero";
+import { getProjects } from "../data/projects";
 
 const contactEmail = "contact@szymon-michalek.dev";
 
 export function HomePage(prop: { language: Language }) {
   const texts = translations[prop.language];
+  const projects = getProjects(prop.language);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
     "idle",
   );
@@ -39,9 +40,17 @@ export function HomePage(prop: { language: Language }) {
         <h2 className="mb-6 text-section text-heading font-bold tracking-tight">
           {texts.projects}
         </h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          <ProjectCard language={prop.language} />
-          <LumaProjectCard language={prop.language} />
+        <div className="grid gap-10">
+          {projects.map((project, index) => {
+            return (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                language={prop.language}
+                reverse={index % 2 !== 0}
+              />
+            );
+          })}
         </div>
       </section>
       <section

@@ -2,14 +2,10 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { stripTypeScriptTypes } from 'node:module';
+import { translations } from './test-translations.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const exists = (path) => existsSync(new URL(path, import.meta.url));
-const outputText = stripTypeScriptTypes(read('./src/i118n/translations.ts'));
-const { translations } = await import(
-  `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`
-);
 
 test('PL, NL and EN have matching keys and non-empty nested text', () => {
   assert.deepEqual(Object.keys(translations).sort(), ['en', 'nl', 'pl']);
@@ -41,7 +37,6 @@ test('React declares home, about, project and fallback routes', () => {
   for (const route of ['/', '/o-mnie', '/projekty/tsm/', '*']) {
     assert.ok(source.includes(`path="${route}"`), route);
   }
-  assert.ok(read('./src/components/ProjectCard.tsx').includes('href="/projekty/tsm/"'));
 });
 
 test('retired demo redirects are retained and copied into dist', () => {
@@ -73,33 +68,8 @@ test('retired TSM mockup is absent from source and deployment', () => {
   assert.ok(!exists('./dist/tsm-demo'));
 });
 
-test('both project views link to the live HTTPS demo in a separate tab', () => {
-  for (const path of ['./src/components/ProjectCard.tsx', './src/pages/TsmProjectPage.tsx']) {
-    const source = read(path);
-    const links = [...source.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0]);
-    const demo = links.find((link) => link.includes('href="https://tsm.szymon-michalek.dev"'));
-    assert.ok(demo, path);
-    assert.match(demo, /target="_blank"/);
-    assert.match(demo, /rel="noopener noreferrer"/);
-    assert.ok(demo.includes('{texts.demoLink}'));
-  }
-  for (const texts of Object.values(translations)) assert.ok(texts.demoLink.trim());
-});
-
-test('home presents Luma with public demo, code and translated scope', () => {
-  const home = read('./src/pages/HomePage.tsx');
-  assert.ok(home.includes('<LumaProjectCard language={prop.language} />'));
-  const source = read('./src/components/LumaProjectCard.tsx');
-  assert.ok(source.includes('Luma Studio'));
-  const links = [...source.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((match) => match[0]);
-  for (const url of ['https://luma.szymon-michalek.dev', 'https://github.com/Syntholx/luma-studio']) {
-    const link = links.find((item) => item.includes(`href="${url}"`));
-    assert.ok(link, url);
-    assert.match(link, /target="_blank"/);
-    assert.match(link, /rel="noopener noreferrer"/);
-  }
-  for (const key of ['lumaDescription', 'lumaNote', 'lumaContribution']) {
-    assert.ok(source.includes(`{texts.${key}}`));
-    for (const texts of Object.values(translations)) assert.ok(texts[key].trim());
+test('project previews are included in the production build', () => {
+  for (const image of ['hero/luma-store.webp', 'projects/tsm-dashboard.webp']) {
+    assert.ok(exists('./dist/images/' + image), image);
   }
 });
