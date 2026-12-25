@@ -53,6 +53,20 @@ export function App() {
             : texts.notFoundDescription,
     );
   }, [language, location.pathname]);
+  useEffect(() => {
+    if (!location.hash) return;
+
+    const frameId = requestAnimationFrame(() => {
+      const element = document.getElementById(location.hash.slice(1));
+      element?.scrollIntoView();
+      element?.focus({
+        preventScroll: true,
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frameId);
+    };
+  }, [location.hash]);
   return (
     <div className="flex flex-col min-h-screen">
       <Header language={language} onLanguageChange={setLanguage} />

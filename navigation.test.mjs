@@ -84,3 +84,67 @@ test("Tab skips the collapsed menu and reaches the page content", async (t) => {
   await page.keyboard.press("Tab");
   assert.ok(await page.evaluate(() => !!document.activeElement.closest("main")));
 });
+
+async function openRoute(t, path, width = 1280) {
+  const page = await browser.newPage({ viewport: { width, height: 800 } });
+  t.after(() => page.close());
+  page.setDefaultTimeout(4000);
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.goto("http://127.0.0.1:" + server.httpServer.address().port + path);
+  await page.locator("main h1").waitFor();
+  return { page, errors };
+}
+
+async function expectSection(page, id) {
+  await page.waitForURL("**/#" + id);
+  await page.locator("#" + id + ":focus").waitFor();
+  const heading = page.locator("#" + id + " h2");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  assert.ok(await heading.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + 1, rect.top + 1);
+    return window.scrollY > 0 && rect.top >= 0 &&
+      rect.bottom <= window.innerHeight && node.contains(hit);
+  }), "Expected a fully visible heading for " + id);
+}
+
+test("About to Contact focuses the section, then Tab reaches the email link", async t => {
+  const { page } = await openRoute(t, "/o-mnie");
+  await page.locator('header a[href="/#kontakt"]:visible').press("Enter");
+  await expectSection(page, "kontakt");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.locator('#kontakt a[href^="mailto:"]:focus').count(), 1);
+});
+
+test("Mobile project navigation reveals the Projects heading", async t => {
+  const { page } = await openRoute(t, "/projekty/tsm/", 320);
+  await page.locator("header button[aria-expanded]").click();
+  await page.locator('header a[href="/#projekty"]:visible').click();
+  await expectSection(page, "projekty");
+});
+
+for (const id of ["kontakt", "projekty"]) {
+  test("Direct mobile URL focuses #" + id, async t => {
+    const { page } = await openRoute(t, "/#" + id, 320);
+    await expectSection(page, id);
+  });
+}
+
+test("Back and Forward restore the selected homepage section", async t => {
+  const { page } = await openRoute(t, "/#projekty");
+  await expectSection(page, "projekty");
+  await page.locator('header a[href="/#kontakt"]:visible').click();
+  await expectSection(page, "kontakt");
+  await page.goBack();
+  await expectSection(page, "projekty");
+  await page.goForward();
+  await expectSection(page, "kontakt");
+});
+
+test("An unknown hash leaves the homepage usable without page errors", async t => {
+  const { page, errors } = await openRoute(t, "/#missing-section");
+  await page.locator('main a[href="/#projekty"]').click();
+  await expectSection(page, "projekty");
+  assert.deepEqual(errors, []);
+});
