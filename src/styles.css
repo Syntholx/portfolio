@@ -1,59 +1,30 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
-
-@theme {
-  --font-sans: "Geist Variable", sans-serif;
-  --text-hero: clamp(36px, 5vw, 64px);
-  --text-page: clamp(36px, 4vw, 48px);
-  --container-site: 70rem;
-  --text-section: clamp(28px, 3vw, 40px);
-  --text-description: 18px;
-  --radius-button: 9999px;
-  --radius-card: 16px;
-  --spacing-section: clamp(48px, 6vw, 96px);
-  --shadow-card: 0 12px 32px rgb(0 0 0 / 12%);
-}
-
-@theme inline {
-  --color-background: var(--page-bg);
-  --color-surface: var(--surface);
-  --color-heading: var(--text);
-  --color-muted: var(--text-muted);
-  --color-primary: var(--accent);
-  --color-primary-hover: var(--accent-hover);
-  --color-border: var(--border);
-  --color-on-accent: var(--on-accent);
-  --color-success: var(--success);
-}
-
 :root {
-  --page-bg: #faf9f7;
+  --page-bg: #f8fafc;
   --surface: #ffffff;
-  --text: #101126;
-  --text-muted: #59596b;
-  --border: #dedce5;
-  --accent: #7038ff;
-  --accent-hover: #5924db;
-  --on-accent: #ffffff;
-  --success: #16a34a;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
 }
 :root[data-theme="dark"] {
-  --page-bg: #0b0914;
-  --surface: #151221;
-  --text: #f5f3fa;
-  --text-muted: #b8b4c7;
-  --border: #302a43;
-  --accent: #c49aff;
-  --accent-hover: #d5b6ff;
-  --on-accent: #0b0914;
-  --success: #4ade80;
+  --page-bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --border: #334155;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
 }
 
 @layer base {
-  body {
-    @apply font-sans bg-background text-heading;
-  }
-
   a:focus-visible,
   button:focus-visible {
     outline: 2px solid var(--accent);

@@ -1,91 +1,48 @@
-﻿import { useState, useEffect, useRef } from "react";
-import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 import { type Language, translations } from "../i118n/translations";
-import { NavigationLinks } from "./NavigationLinks";
-
-export function Header(props: {
+export function Header(prop: {
   language: Language;
   onLanguageChange: (language: Language) => void;
 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const texts = translations[props.language];
-  const headerRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!menuOpen) return;
-    function handlePointerDown(event: PointerEvent) {
-      if (
-        headerRef.current &&
-        event.target instanceof Node &&
-        !headerRef.current.contains(event.target)
-      ) {
-        setMenuOpen(false);
-      }
-    }
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("pointerdown", handlePointerDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("pointerdown", handlePointerDown);
-    };
-  }, [menuOpen]);
-
+  const texts = translations[prop.language];
   return (
-    <header ref={headerRef} className="border-b border-border bg-surface">
+    <header className="border-b border-[var(--border)] bg-[var(--surface)]">
       <nav
-        className="max-w-site mx-auto px-5 md:px-8"
+        className="max-w-[1120px] mx-auto px-5 md:px-8 py-5 flex flex-col md:flex-row md:justify-between md:items-center gap-4 "
         aria-label={texts.navigationLabel}
       >
-        <div className="flex items-center justify-between gap-4 py-5">
-          <a
-            href="/"
-            aria-label={texts.backHome}
-            className="inline-flex min-h-11 items-center font-black tracking-tight text-3xl text-heading"
-          >
-            SM<span className="text-primary">.</span>
-          </a>
-          <button
-            type="button"
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? texts.closeMenu : texts.openMenu}
-            className="flex items-center justify-center min-h-11 min-w-11 md:hidden"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? (
-              <X size={24} strokeWidth={1.5} aria-hidden="true" />
-            ) : (
-              <Menu size={24} strokeWidth={1.5} aria-hidden="true" />
-            )}
-          </button>
-          <div className="hidden md:flex flex-wrap items-center gap-x-5 gap-y-2">
-            <NavigationLinks
-              language={props.language}
-              onLanguageChange={props.onLanguageChange}
-            />
-          </div>
-        </div>
-        <div
-          inert={!menuOpen}
-          className={`grid md:hidden transition-[grid-template-rows] duration-200 ease-in-out motion-reduce:transition-none ${
-            menuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-          }`}
+        <a
+          href="/"
+          className="inline-flex min-h-[44px] items-center self-start text-[18px] font-semibold"
         >
-          <div className="overflow-hidden">
-            <div
-              className={`flex flex-col items-start gap-2 pb-5 transition duration-200 ease-in-out motion-reduce:transition-none ${menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"}`}
-            >
-              <NavigationLinks
-                language={props.language}
-                onLanguageChange={props.onLanguageChange}
-                onCloseMenu={() => setMenuOpen(false)}
-              />
-            </div>
+          Szymon Michałek
+        </a>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 [&>a]:inline-flex [&>a]:min-h-[44px] [&>a]:items-center [&>a]:transition-colors [&>a:hover]:text-[var(--accent)]">
+          <a href="/#projekty" className="text-sm font-semibold">
+            {texts.projects}
+          </a>
+          <a href="/o-mnie" className="text-sm font-semibold">
+            {texts.about}
+          </a>
+          <a href="/#kontakt" className="text-sm font-semibold">
+            {texts.contact}
+          </a>
+          <div role="group" aria-label={texts.languageLabel} className="flex items-center gap-1">
+            {(["pl", "nl", "en"] as const).map((language) => (
+              <button
+                key={language}
+                type="button"
+                lang={language}
+                aria-label={language === "pl" ? "Polski" : language === "nl" ? "Nederlands" : "English"}
+                aria-pressed={prop.language === language}
+                onClick={() => prop.onLanguageChange(language)}
+                className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] text-sm font-semibold transition-colors hover:bg-[var(--surface)] aria-pressed:bg-[var(--accent)] aria-pressed:text-white"
+              >
+                {language.toUpperCase()}
+              </button>
+            ))}
           </div>
+          <ThemeToggle language={prop.language} />
         </div>
       </nav>
     </header>
