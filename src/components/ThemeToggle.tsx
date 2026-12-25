@@ -20,7 +20,7 @@ export function ThemeToggle(props: { language: Language }) {
   return (
     <button
       type="button"
-      className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+      className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-button border border-border bg-surface text-heading"
       aria-label={
         theme === "light" ? texts.darkTheme : texts.lightTheme
       }
