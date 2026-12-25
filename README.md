@@ -12,8 +12,9 @@ React, TypeScript, React Router, Vite i Tailwind CSS.
 
 - `src/pages/` — strona główna, opis autora, prezentacja TSM i widok nieznanej trasy.
 - `src/components/` — wspólny nagłówek, stopka, karta projektu i przełącznik motywu.
-- `src/components/LumaProjectCard.tsx` — karta Lumy z opisem PL/NL/EN, publicznym
-  demo i kodem. Checkout Lumy jest symulacją; wkład i wsparcie AI opisano jawnie.
+- `src/components/ProjectCard.tsx` ? wsp?lna karta Lumy i TSM.
+- `src/data/projects.ts` ? dane projekt?w i odno?niki do demo oraz kodu.
+  Karta Lumy opisuje symulowany zakup, wk?ad autora i pomoc AI.
 - `src/i118n/translations.ts` — treści w trzech językach.
 - `src/styles.css` — Tailwind i zmienne kolorów obu motywów.
 - `public/images/tsm/` — trzy zrzuty aplikacji na fikcyjnych danych.

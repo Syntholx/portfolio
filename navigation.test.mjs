@@ -1,3 +1,4 @@
+import { translations } from './test-translations.mjs';
 ﻿import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
@@ -241,6 +242,93 @@ test("Hero artwork stacks below the copy on mobile and sits beside it on desktop
     for (const image of await hero.locator("img").all()) {
       const box = await image.boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, "Image outside viewport at " + width);
+    }
+  }
+});
+
+const projects = [
+  {
+    title: "Luma Studio",
+    demo: "https://luma.szymon-michalek.dev",
+    code: "https://github.com/Syntholx/luma-studio",
+    alt: "lumaStoreAlt",
+    paragraphs: ["lumaDescription", "lumaNote", "lumaContribution"],
+  },
+  {
+    title: "Support Ticket Manager",
+    demo: "https://tsm.szymon-michalek.dev",
+    code: "https://github.com/Syntholx/support-ticket-manager",
+    alt: "tsmDashboardAlt",
+    paragraphs: ["projectDescription", "projectNote"],
+  },
+];
+
+async function openProjects(t) {
+  const { page } = await openRoute(t, "/");
+  const section = page.locator("#projekty");
+  await section.waitFor();
+  const cards = projects.map(({ title }) => section.getByRole("article").filter({
+    has: page.getByRole("heading", { name: title, exact: true }),
+  }));
+  return { page, section, cards };
+}
+
+test("Projects shows Luma first and Support Ticket Manager second", async t => {
+  const { section } = await openProjects(t);
+  const headings = section.getByRole("article").getByRole("heading");
+  assert.deepEqual(await headings.allInnerTexts(), projects.map(p => p.title));
+  for (const heading of await headings.all()) assert.ok(await heading.isVisible());
+});
+
+async function expectExternal(link, url) {
+  await link.waitFor();
+  assert.equal(await link.getAttribute("href"), url);
+  assert.equal(await link.getAttribute("target"), "_blank");
+  const rel = (await link.getAttribute("rel") ?? "").split(/\s+/);
+  for (const token of ["noopener", "noreferrer"]) assert.ok(rel.includes(token), url);
+}
+
+test("Each project links to its own demo and GitHub repository", async t => {
+  const { page, cards } = await openProjects(t);
+  await page.locator('header button[lang="pl"]:visible').click();
+  for (const [i, card] of cards.entries()) {
+    await expectExternal(card.getByRole("link", { name: "Uruchom demo" }), projects[i].demo);
+    await expectExternal(card.getByRole("link", { name: "Zobacz kod i dokumentację" }), projects[i].code);
+  }
+});
+
+test("Only TSM offers details, opening in the same tab with a demo link", async t => {
+  const { page, cards: [luma, tsm] } = await openProjects(t);
+  await page.locator('header button[lang="pl"]:visible').click();
+  const details = { name: "Poznaj projekt", exact: true };
+  const link = tsm.getByRole("link", details);
+  await link.waitFor();
+  await luma.waitFor();
+  assert.equal(await luma.getByRole("link", details).count(), 0);
+  assert.equal(await link.getAttribute("href"), "/projekty/tsm/");
+  await link.click();
+  await page.waitForURL("**/projekty/tsm/");
+  await expectExternal(page.getByRole("link", { name: "Uruchom demo" }), projects[1].demo);
+});
+
+test("Language changes update project copy, actions, technology labels and alt text", async t => {
+  const { page, section, cards } = await openProjects(t);
+  for (const lang of ["nl", "en", "pl"]) {
+    const texts = translations[lang];
+    await page.locator('header button[lang="' + lang + '"]:visible').click();
+    await section.getByRole("heading", { name: texts.projects, exact: true }).waitFor();
+    for (const [i, card] of cards.entries()) {
+      const project = projects[i];
+      for (const key of project.paragraphs) {
+        await card.getByText(texts[key], { exact: true }).waitFor();
+      }
+      const actions = [texts.demoLink, texts.codeLink];
+      if (i === 1) actions.push(texts.projectLink);
+      assert.deepEqual(await card.getByRole("link").allInnerTexts(), actions);
+      await card.getByRole("list", { name: texts.technologiesLabel }).waitFor();
+      const image = card.getByRole("img", { name: texts[project.alt], exact: true });
+      await image.waitFor();
+      await image.evaluate(img => img.decode());
     }
   }
 });
