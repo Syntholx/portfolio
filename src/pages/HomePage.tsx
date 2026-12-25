@@ -42,7 +42,11 @@ export function HomePage(prop: { language: Language }) {
           {texts.viewProjects}
         </a>
       </section>
-      <section id="projekty" className="border-t border-border py-section">
+      <section
+        id="projekty"
+        className="border-t border-border py-section"
+        tabIndex={-1}
+      >
         <h2 className="mb-6 text-section text-heading font-bold tracking-tight">
           {texts.projects}
         </h2>
@@ -51,7 +55,11 @@ export function HomePage(prop: { language: Language }) {
           <LumaProjectCard language={prop.language} />
         </div>
       </section>
-      <section id="kontakt" className="border-t border-border py-section">
+      <section
+        id="kontakt"
+        className="border-t border-border py-section"
+        tabIndex={-1}
+      >
         <h2 className="text-heading tracking-tight text-section font-bold">
           {texts.contact}
         </h2>
