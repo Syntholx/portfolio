@@ -3,6 +3,7 @@ import { LumaProjectCard } from "../components/LumaProjectCard";
 import { Language } from "../i118n/translations";
 import { translations } from "../i118n/translations";
 import { useState } from "react";
+import { Hero } from "../components/Hero";
 
 const contactEmail = "contact@szymon-michalek.dev";
 
@@ -28,20 +29,8 @@ export function HomePage(prop: { language: Language }) {
   }
   return (
     <>
-      <section className="py-section">
-        <h1 className="text-hero text-heading font-extrabold leading-tight tracking-tight max-w-[800px]">
-          {texts.heroTitle}
-        </h1>
-        <p className="mt-6 text-description max-w-[680px] text-muted leading-relaxed">
-          {texts.heroDescription}
-        </p>
-        <a
-          href="/#projekty"
-          className="inline-flex mt-8 items-center justify-center min-h-11 px-5 py-3 rounded-button text-on-accent text-sm font-semibold bg-primary hover:bg-primary-hover"
-        >
-          {texts.viewProjects}
-        </a>
-      </section>
+      <Hero language={prop.language} />
+
       <section
         id="projekty"
         className="border-t border-border py-section"

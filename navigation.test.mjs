@@ -148,3 +148,99 @@ test("An unknown hash leaves the homepage usable without page errors", async t =
   await expectSection(page, "projekty");
   assert.deepEqual(errors, []);
 });
+
+const heroCopy = {
+  pl: {
+    title: "Cześć, jestem Szymon.",
+    status: "Otwarty na oferty pracy · Oss, NL",
+    description: /^Tworzę aplikacje internetowe w React, TypeScript i Next\.js/,
+    links: ["Zobacz projekty", "Skontaktuj się"],
+    images: ["Strona główna sklepu Luma Studio", "Panel administratora ze statystykami sklepu", "Szczegóły zamówienia z podsumowaniem kosztów"],
+  },
+  en: {
+    title: "Hi, I’m Szymon.",
+    status: "Open to work · Oss, NL",
+    description: "I build web applications with React, TypeScript and Next.js, from e-commerce platforms to interactive dashboards.",
+    links: ["View projects", "Contact me"],
+    images: ["Luma Studio storefront", "Admin dashboard with store statistics", "Order details with cost breakdown"],
+  },
+  nl: {
+    title: "Hoi, ik ben Szymon.",
+    status: "Beschikbaar voor werk · Oss, NL",
+    description: /^Ik bouw webapplicaties met React, TypeScript en Next\.js/,
+    links: ["Bekijk projecten", "Neem contact op"],
+    images: ["Homepage van Luma Studio", "Beheerdersdashboard met winkelstatistieken", "Bestelgegevens met kostenoverzicht"],
+  },
+};
+
+async function openHero(t) {
+  const { page } = await openRoute(t, "/");
+  const hero = page.locator("main section").filter({ has: page.locator("h1") });
+  await page.locator('header button[lang="en"]:visible').click();
+  await hero.getByText(heroCopy.en.status).waitFor();
+  return { page, hero };
+}
+
+for (const [label, id] of [["View projects", "projekty"], ["Contact me", "kontakt"]]) {
+  test("Hero link scrolls and moves focus: " + label, async t => {
+    const { page, hero } = await openHero(t);
+    await hero.getByRole("link", { name: label, exact: true }).click();
+    await expectSection(page, id);
+  });
+}
+
+test("Switching language updates Hero copy, links and image descriptions", async t => {
+  const { page, hero } = await openHero(t);
+  for (const [lang, copy] of Object.entries(heroCopy)) {
+    await page.locator('header button[lang="' + lang + '"]:visible').click();
+    await hero.getByText(copy.status, { exact: true }).waitFor();
+    assert.ok((await hero.locator("h1").innerText()).includes(copy.title));
+    await hero.getByText("Frontend Developer", { exact: true }).waitFor();
+    await hero.getByText(copy.description, { exact: true }).waitFor();
+    assert.deepEqual(await hero.getByRole("link").allInnerTexts(), copy.links);
+    assert.deepEqual(await hero.getByRole("img").evaluateAll(images => images.map(i => i.alt)), copy.images);
+  }
+});
+
+test("Hero text, links and Luma screenshots remain visible in both themes", async t => {
+  const { page, hero } = await openHero(t);
+  for (const theme of ["light", "dark"]) {
+    if (await page.locator("html").getAttribute("data-theme") !== theme) {
+      await page.getByRole("button", { name: "Switch to " + theme + " theme" }).click();
+    }
+    await page.locator('html[data-theme="' + theme + '"]').waitFor();
+    const images = hero.getByRole("img");
+    assert.equal(await images.count(), 3);
+    for (const img of await images.all()) {
+      await img.evaluate(i => i.decode());
+      assert.ok(await img.isVisible());
+    }
+    const content = hero.locator("h1, h1 span, p, a");
+    assert.equal(await content.count(), 6);
+    for (const element of await content.all()) {
+      assert.ok(await element.isVisible());
+      assert.ok(await element.evaluate(el => {
+        const style = getComputedStyle(el);
+        const background = style.backgroundColor === "rgba(0, 0, 0, 0)"
+          ? getComputedStyle(document.body).backgroundColor : style.backgroundColor;
+        return el.checkVisibility({ opacityProperty: true }) && style.color !== background;
+      }), await element.innerText());
+    }
+  }
+});
+
+test("Hero artwork stacks below the copy on mobile and sits beside it on desktop", async t => {
+  const { page, hero } = await openHero(t);
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  for (const width of [320, 390, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const copy = await hero.locator("h1").locator("..").boundingBox();
+    const artwork = await hero.locator("img").first().locator("..").boundingBox();
+    assert.ok(width < 1024 ? artwork.y >= copy.y + copy.height : artwork.x >= copy.x + copy.width);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    for (const image of await hero.locator("img").all()) {
+      const box = await image.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= width, "Image outside viewport at " + width);
+    }
+  }
+});

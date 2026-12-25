@@ -1,6 +1,9 @@
 export type Language = "pl" | "nl" | "en";
 
 type Translation = {
+  heroRole: string;
+  openToWork: string;
+  contactMe: string;
   projects: string;
   about: string;
   contact: string;
@@ -55,19 +58,24 @@ type Translation = {
   projectMeta: string;
   openMenu: string;
   closeMenu: string;
+  lumaStoreAlt: string;
+  lumaAdminAlt: string;
+  lumaOrderAlt: string;
 };
 
 export const translations: Record<Language, Translation> = {
   pl: {
     projects: "Projekty",
+    heroRole: "Frontend Developer",
+    openToWork: "Otwarty na oferty pracy · Oss, NL",
+    contactMe: "Skontaktuj się",
     openMenu: "Otwórz menu",
     closeMenu: "Zamknij menu",
     about: "O mnie",
     contact: "Kontakt",
-    heroTitle: "Buduję interfejsy aplikacji webowych.",
-    heroDescription: `Tworzę aplikacje w React i TypeScript, rozwijając umiejętności
-          frontendowe. Pracuję z formularzami, stanem interfejsu i API, a
-          działanie sprawdzam ręcznie oraz testami automatycznymi.`,
+    heroTitle: "Cześć, jestem Szymon.",
+    heroDescription:
+      "Tworzę aplikacje internetowe w React, TypeScript i Next.js — od platform e-commerce po interaktywne panele zarządzania.",
     navigationLabel: "Nawigacja główna",
     languageLabel: "Wybór języka",
     darkTheme: "Włącz ciemny motyw",
@@ -159,6 +167,9 @@ export const translations: Record<Language, Translation> = {
       "Poznaj Szymona Michałka: rozwój frontendowy, React, TypeScript i sposób pracy nad aplikacjami.",
     projectMeta:
       "Support Ticket Manager — interfejs React i TypeScript, obsługa zgłoszeń, role użytkownika i Support oraz testy.",
+    lumaStoreAlt: "Strona główna sklepu Luma Studio",
+    lumaAdminAlt: "Panel administratora ze statystykami sklepu",
+    lumaOrderAlt: "Szczegóły zamówienia z podsumowaniem kosztów",
   },
   nl: {
     projects: "Projecten",
@@ -166,9 +177,12 @@ export const translations: Record<Language, Translation> = {
     openMenu: "Menu openen",
     closeMenu: "Menu sluiten",
     contact: "Contact",
-    heroTitle: "Ik bouw interfaces voor webapplicaties.",
-    heroDescription: `Ik bouw applicaties met React en TypeScript en ontwikkel daarbij mijn frontendvaardigheden.
-Ik werk met formulieren, interfacestatus en API’s en controleer de werking met handmatige en geautomatiseerde tests.`,
+    heroTitle: "Hoi, ik ben Szymon.",
+    heroDescription:
+      "Ik bouw webapplicaties met React, TypeScript en Next.js, van e-commerceplatforms tot interactieve dashboards.",
+    heroRole: "Frontend Developer",
+    openToWork: "Beschikbaar voor werk · Oss, NL",
+    contactMe: "Neem contact op",
     navigationLabel: "Hoofdnavigatie",
     languageLabel: "Taal kiezen",
     darkTheme: "Donker thema inschakelen",
@@ -260,6 +274,9 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
       "Maak kennis met Szymon Michałek: frontendontwikkeling, React, TypeScript en zijn werkwijze.",
     projectMeta:
       "Support Ticket Manager — een React- en TypeScript-interface met tickets, gebruikers- en Supportrollen en tests.",
+    lumaStoreAlt: "Homepage van Luma Studio",
+    lumaAdminAlt: "Beheerdersdashboard met winkelstatistieken",
+    lumaOrderAlt: "Bestelgegevens met kostenoverzicht",
   },
   en: {
     projects: "Projects",
@@ -267,9 +284,12 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
     openMenu: "Open menu",
     closeMenu: "Close menu",
     contact: "Contact",
-    heroTitle: "I build interfaces for web applications.",
-    heroDescription: `I build applications with React and TypeScript while developing my frontend skills.
-I work with forms, interface state and APIs, and check how things work through manual and automated tests.`,
+    heroTitle: "Hi, I’m Szymon.",
+    heroDescription:
+      "I build web applications with React, TypeScript and Next.js, from e-commerce platforms to interactive dashboards.",
+    heroRole: "Frontend Developer",
+    openToWork: "Open to work · Oss, NL",
+    contactMe: "Contact me",
     navigationLabel: "Main navigation",
     languageLabel: "Choose language",
     darkTheme: "Switch to dark theme",
@@ -361,5 +381,8 @@ I work with forms, interface state and APIs, and check how things work through m
       "Meet Szymon Michałek: frontend development, React, TypeScript and his approach to building applications.",
     projectMeta:
       "Support Ticket Manager — a React and TypeScript interface with tickets, user and Support roles, and tests.",
+    lumaStoreAlt: "Luma Studio storefront",
+    lumaAdminAlt: "Admin dashboard with store statistics",
+    lumaOrderAlt: "Order details with cost breakdown",
   },
 };
