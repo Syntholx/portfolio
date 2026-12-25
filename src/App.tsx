@@ -35,35 +35,20 @@ export function App() {
     const isProject = path === "/projekty/tsm";
     const title = isHome
       ? "React & TypeScript"
-      : isAbout
-        ? texts.about
-        : isProject
-          ? "Support Ticket Manager"
-          : texts.notFoundTitle;
+      : isAbout ? texts.about : isProject ? "Support Ticket Manager" : texts.notFoundTitle;
     document.title = `${title} — Szymon Michałek`;
     const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute(
-      "content",
-      isHome
-        ? texts.homeMeta
-        : isAbout
-          ? texts.aboutMeta
-          : isProject
-            ? texts.projectMeta
-            : texts.notFoundDescription,
-    );
+    description?.setAttribute("content", isHome ? texts.homeMeta : isAbout
+      ? texts.aboutMeta : isProject ? texts.projectMeta : texts.notFoundDescription);
   }, [language, location.pathname]);
   return (
     <div className="flex flex-col min-h-screen">
       <Header language={language} onLanguageChange={setLanguage} />
 
-      <main className="grow px-5 md:px-8 w-full max-w-site mx-auto">
+      <main className="grow py-12 px-5 md:px-8 w-full max-w-[1120px] mx-auto">
         <Routes>
           <Route path="/" element={<HomePage language={language} />} />
-          <Route
-            path="/projekty/tsm/"
-            element={<TsmProjectPage language={language} />}
-          />
+          <Route path="/projekty/tsm/" element={<TsmProjectPage language={language} />} />
           <Route path="/o-mnie" element={<AboutPage language={language} />} />
           <Route path="*" element={<NotFoundPage language={language} />} />
         </Routes>
