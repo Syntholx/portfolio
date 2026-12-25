@@ -71,7 +71,7 @@ export function App() {
     <div className="flex flex-col min-h-screen">
       <Header language={language} onLanguageChange={setLanguage} />
 
-      <main className="grow px-5 md:px-8 w-full max-w-site mx-auto">
+      <main className="grow px-5 md:px-8 w-full max-w-site mx-auto overflow-x-clip">
         <Routes>
           <Route path="/" element={<HomePage language={language} />} />
           <Route
