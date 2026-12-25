@@ -1,6 +1,9 @@
 export type Language = "pl" | "nl" | "en";
 
 type Translation = {
+  heroRole: string;
+  openToWork: string;
+  contactMe: string;
   projects: string;
   about: string;
   contact: string;
@@ -53,17 +56,26 @@ type Translation = {
   homeMeta: string;
   aboutMeta: string;
   projectMeta: string;
+  openMenu: string;
+  closeMenu: string;
+  lumaStoreAlt: string;
+  lumaAdminAlt: string;
+  lumaOrderAlt: string;
 };
 
 export const translations: Record<Language, Translation> = {
   pl: {
     projects: "Projekty",
+    heroRole: "Frontend Developer",
+    openToWork: "Otwarty na oferty pracy · Oss, NL",
+    contactMe: "Skontaktuj się",
+    openMenu: "Otwórz menu",
+    closeMenu: "Zamknij menu",
     about: "O mnie",
     contact: "Kontakt",
-    heroTitle: "Buduję interfejsy aplikacji webowych.",
-    heroDescription: `Tworzę aplikacje w React i TypeScript, rozwijając umiejętności
-          frontendowe. Pracuję z formularzami, stanem interfejsu i API, a
-          działanie sprawdzam ręcznie oraz testami automatycznymi.`,
+    heroTitle: "Cześć, jestem Szymon.",
+    heroDescription:
+      "Tworzę aplikacje internetowe w React, TypeScript i Next.js — od platform e-commerce po interaktywne panele zarządzania.",
     navigationLabel: "Nawigacja główna",
     languageLabel: "Wybór języka",
     darkTheme: "Włącz ciemny motyw",
@@ -73,12 +85,14 @@ export const translations: Record<Language, Translation> = {
     emailLink: "Napisz do mnie",
     copyEmail: "Kopiuj adres",
     emailCopied: "Adres e-mail został skopiowany.",
-    emailCopyError: "Nie udało się skopiować adresu. Zaznacz go i skopiuj ręcznie.",
+    emailCopyError:
+      "Nie udało się skopiować adresu. Zaznacz go i skopiuj ręcznie.",
     technologiesLabel: "Technologie projektu",
     projectDescription:
       "Aplikacja do zgłaszania problemów i obsługi zgłoszeń przez pracowników wsparcia.",
     projectLink: "Poznaj projekt",
-    projectNote: "Projekt edukacyjny. Publiczne demo z kontami Użytkownik i Support.",
+    projectNote:
+      "Projekt edukacyjny. Publiczne demo z kontami Użytkownik i Support.",
     lumaDescription:
       "Demonstracyjny sklep z biżuterią zbudowany w Next.js i TypeScripcie. Możesz przeglądać i filtrować katalog, zamówić jako gość lub zalogować się, aby zapisać adres i zobaczyć historię swoich zamówień.",
     lumaNote:
@@ -153,14 +167,22 @@ export const translations: Record<Language, Translation> = {
       "Poznaj Szymona Michałka: rozwój frontendowy, React, TypeScript i sposób pracy nad aplikacjami.",
     projectMeta:
       "Support Ticket Manager — interfejs React i TypeScript, obsługa zgłoszeń, role użytkownika i Support oraz testy.",
+    lumaStoreAlt: "Strona główna sklepu Luma Studio",
+    lumaAdminAlt: "Panel administratora ze statystykami sklepu",
+    lumaOrderAlt: "Szczegóły zamówienia z podsumowaniem kosztów",
   },
   nl: {
     projects: "Projecten",
     about: "Over mij",
+    openMenu: "Menu openen",
+    closeMenu: "Menu sluiten",
     contact: "Contact",
-    heroTitle: "Ik bouw interfaces voor webapplicaties.",
-    heroDescription: `Ik bouw applicaties met React en TypeScript en ontwikkel daarbij mijn frontendvaardigheden.
-Ik werk met formulieren, interfacestatus en API’s en controleer de werking met handmatige en geautomatiseerde tests.`,
+    heroTitle: "Hoi, ik ben Szymon.",
+    heroDescription:
+      "Ik bouw webapplicaties met React, TypeScript en Next.js, van e-commerceplatforms tot interactieve dashboards.",
+    heroRole: "Frontend Developer",
+    openToWork: "Beschikbaar voor werk · Oss, NL",
+    contactMe: "Neem contact op",
     navigationLabel: "Hoofdnavigatie",
     languageLabel: "Taal kiezen",
     darkTheme: "Donker thema inschakelen",
@@ -170,12 +192,14 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
     emailLink: "Stuur me een e-mail",
     copyEmail: "E-mailadres kopiëren",
     emailCopied: "Het e-mailadres is gekopieerd.",
-    emailCopyError: "Kopiëren is niet gelukt. Selecteer het adres en kopieer het handmatig.",
+    emailCopyError:
+      "Kopiëren is niet gelukt. Selecteer het adres en kopieer het handmatig.",
     technologiesLabel: "Projecttechnologieën",
     projectDescription:
       "Een applicatie om problemen te melden en supporttickets te behandelen.",
     projectLink: "Bekijk het project",
-    projectNote: "Leerproject. Publieke demo met accounts voor gebruiker en support.",
+    projectNote:
+      "Leerproject. Publieke demo met accounts voor gebruiker en support.",
     lumaDescription:
       "Een demojuwelierswinkel gebouwd met Next.js en TypeScript. Bezoekers kunnen de catalogus doorzoeken en filteren, als gast bestellen of inloggen om een adres op te slaan en hun eigen bestellingen te bekijken.",
     lumaNote:
@@ -203,7 +227,8 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
     projectKicker: "Webapplicatieproject",
     projectIntro:
       "Van het melden van een probleem tot het afronden van de behandeling. De applicatie verbindt een gebruikerspaneel met de tools van supportmedewerkers in één werkproces, met een actuele status, prioriteit en ticketarchief.",
-    projectStatus: "Publieke demo · gedeelde accounts voor gebruiker en support · fictieve gegevens worden dagelijks hersteld",
+    projectStatus:
+      "Publieke demo · gedeelde accounts voor gebruiker en support · fictieve gegevens worden dagelijks hersteld",
     rolesTitle: "Eén proces, twee perspectieven",
     rolesIntro:
       "Gebruikers volgen hun eigen tickets, terwijl Support de volledige wachtrij beheert. De API controleert de toegang tot gegevens en acties; beveiliging berust niet alleen op zichtbare knoppen.",
@@ -249,14 +274,22 @@ Ik werk met formulieren, interfacestatus en API’s en controleer de werking met
       "Maak kennis met Szymon Michałek: frontendontwikkeling, React, TypeScript en zijn werkwijze.",
     projectMeta:
       "Support Ticket Manager — een React- en TypeScript-interface met tickets, gebruikers- en Supportrollen en tests.",
+    lumaStoreAlt: "Homepage van Luma Studio",
+    lumaAdminAlt: "Beheerdersdashboard met winkelstatistieken",
+    lumaOrderAlt: "Bestelgegevens met kostenoverzicht",
   },
   en: {
     projects: "Projects",
     about: "About me",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
     contact: "Contact",
-    heroTitle: "I build interfaces for web applications.",
-    heroDescription: `I build applications with React and TypeScript while developing my frontend skills.
-I work with forms, interface state and APIs, and check how things work through manual and automated tests.`,
+    heroTitle: "Hi, I’m Szymon.",
+    heroDescription:
+      "I build web applications with React, TypeScript and Next.js, from e-commerce platforms to interactive dashboards.",
+    heroRole: "Frontend Developer",
+    openToWork: "Open to work · Oss, NL",
+    contactMe: "Contact me",
     navigationLabel: "Main navigation",
     languageLabel: "Choose language",
     darkTheme: "Switch to dark theme",
@@ -266,12 +299,14 @@ I work with forms, interface state and APIs, and check how things work through m
     emailLink: "Email me",
     copyEmail: "Copy email address",
     emailCopied: "Email address copied.",
-    emailCopyError: "Could not copy the address. Select it and copy it manually.",
+    emailCopyError:
+      "Could not copy the address. Select it and copy it manually.",
     technologiesLabel: "Project technologies",
     projectDescription:
       "An application for reporting problems and managing support tickets.",
     projectLink: "Explore the project",
-    projectNote: "Learning project. Public demo with user and support accounts.",
+    projectNote:
+      "Learning project. Public demo with user and support accounts.",
     lumaDescription:
       "A demo jewellery shop built with Next.js and TypeScript. Visitors can search and filter the catalogue, check out as a guest, or sign in to save an address and view their own order history.",
     lumaNote:
@@ -346,5 +381,8 @@ I work with forms, interface state and APIs, and check how things work through m
       "Meet Szymon Michałek: frontend development, React, TypeScript and his approach to building applications.",
     projectMeta:
       "Support Ticket Manager — a React and TypeScript interface with tickets, user and Support roles, and tests.",
+    lumaStoreAlt: "Luma Studio storefront",
+    lumaAdminAlt: "Admin dashboard with store statistics",
+    lumaOrderAlt: "Order details with cost breakdown",
   },
 };
