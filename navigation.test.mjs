@@ -1,5 +1,5 @@
-import { translations } from './test-translations.mjs';
-﻿import { after, before, test } from "node:test";
+import { translations } from "./test-translations.mjs";
+import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { preview } from "vite";
@@ -56,7 +56,7 @@ test("Escape closes the menu from a focused link", async (t) => {
   const { page, toggle, projects, panel } = await mobileMenu(t);
   await toggle.click();
   await page.keyboard.press("Tab");
-  assert.ok(await projects.evaluate(link => link === document.activeElement));
+  assert.ok(await projects.evaluate((link) => link === document.activeElement));
   await page.keyboard.press("Escape");
   await expectClosed(toggle, panel);
 });
@@ -75,7 +75,7 @@ test("Following the projects anchor closes the menu without reloading", async (t
   const originalDocument = await page.evaluateHandle(() => document);
   await projects.click();
   await page.waitForURL("**/#projekty");
-  assert.ok(await originalDocument.evaluate(doc => doc === document));
+  assert.ok(await originalDocument.evaluate((doc) => doc === document));
   await expectClosed(toggle, panel);
 });
 
@@ -83,7 +83,9 @@ test("Tab skips the collapsed menu and reaches the page content", async (t) => {
   const { page, toggle } = await mobileMenu(t);
   await toggle.focus();
   await page.keyboard.press("Tab");
-  assert.ok(await page.evaluate(() => !!document.activeElement.closest("main")));
+  assert.ok(
+    await page.evaluate(() => !!document.activeElement.closest("main")),
+  );
 });
 
 async function openRoute(t, path, width = 1280) {
@@ -91,8 +93,10 @@ async function openRoute(t, path, width = 1280) {
   t.after(() => page.close());
   page.setDefaultTimeout(4000);
   const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
-  await page.goto("http://127.0.0.1:" + server.httpServer.address().port + path);
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(
+    "http://127.0.0.1:" + server.httpServer.address().port + path,
+  );
   await page.locator("main h1").waitFor();
   return { page, errors };
 }
@@ -102,23 +106,33 @@ async function expectSection(page, id) {
   await page.locator("#" + id + ":focus").waitFor();
   const heading = page.locator("#" + id + " h2");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  assert.ok(await heading.evaluate(node => {
-    const rect = node.getBoundingClientRect();
-    const hit = document.elementFromPoint(rect.left + 1, rect.top + 1);
-    return window.scrollY > 0 && rect.top >= 0 &&
-      rect.bottom <= window.innerHeight && node.contains(hit);
-  }), "Expected a fully visible heading for " + id);
+  assert.ok(
+    await heading.evaluate((node) => {
+      const rect = node.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + 1, rect.top + 1);
+      return (
+        window.scrollY > 0 &&
+        rect.top >= 0 &&
+        rect.bottom <= window.innerHeight &&
+        node.contains(hit)
+      );
+    }),
+    "Expected a fully visible heading for " + id,
+  );
 }
 
-test("About to Contact focuses the section, then Tab reaches the email link", async t => {
+test("About to Contact focuses the section, then Tab reaches the email link", async (t) => {
   const { page } = await openRoute(t, "/o-mnie");
   await page.locator('header a[href="/#kontakt"]:visible').press("Enter");
   await expectSection(page, "kontakt");
   await page.keyboard.press("Tab");
-  assert.equal(await page.locator('#kontakt a[href^="mailto:"]:focus').count(), 1);
+  assert.equal(
+    await page.locator('#kontakt a[href^="mailto:"]:focus').count(),
+    1,
+  );
 });
 
-test("Mobile project navigation reveals the Projects heading", async t => {
+test("Mobile project navigation reveals the Projects heading", async (t) => {
   const { page } = await openRoute(t, "/projekty/tsm/", 320);
   await page.locator("header button[aria-expanded]").click();
   await page.locator('header a[href="/#projekty"]:visible').click();
@@ -126,13 +140,13 @@ test("Mobile project navigation reveals the Projects heading", async t => {
 });
 
 for (const id of ["kontakt", "projekty"]) {
-  test("Direct mobile URL focuses #" + id, async t => {
+  test("Direct mobile URL focuses #" + id, async (t) => {
     const { page } = await openRoute(t, "/#" + id, 320);
     await expectSection(page, id);
   });
 }
 
-test("Back and Forward restore the selected homepage section", async t => {
+test("Back and Forward restore the selected homepage section", async (t) => {
   const { page } = await openRoute(t, "/#projekty");
   await expectSection(page, "projekty");
   await page.locator('header a[href="/#kontakt"]:visible').click();
@@ -143,7 +157,7 @@ test("Back and Forward restore the selected homepage section", async t => {
   await expectSection(page, "kontakt");
 });
 
-test("An unknown hash leaves the homepage usable without page errors", async t => {
+test("An unknown hash leaves the homepage usable without page errors", async (t) => {
   const { page, errors } = await openRoute(t, "/#missing-section");
   await page.locator('main a[href="/#projekty"]').click();
   await expectSection(page, "projekty");
@@ -156,21 +170,34 @@ const heroCopy = {
     status: "Otwarty na oferty pracy · Oss, NL",
     description: /^Tworzę aplikacje internetowe w React, TypeScript i Next\.js/,
     links: ["Zobacz projekty", "Skontaktuj się"],
-    images: ["Strona główna sklepu Luma Studio", "Panel administratora ze statystykami sklepu", "Szczegóły zamówienia z podsumowaniem kosztów"],
+    images: [
+      "Strona główna sklepu Luma Studio",
+      "Panel administratora ze statystykami sklepu",
+      "Szczegóły zamówienia z podsumowaniem kosztów",
+    ],
   },
   en: {
     title: "Hi, I’m Szymon.",
     status: "Open to work · Oss, NL",
-    description: "I build web applications with React, TypeScript and Next.js, from e-commerce platforms to interactive dashboards.",
+    description:
+      "I build web applications with React, TypeScript and Next.js, from e-commerce platforms to interactive dashboards.",
     links: ["View projects", "Contact me"],
-    images: ["Luma Studio storefront", "Admin dashboard with store statistics", "Order details with cost breakdown"],
+    images: [
+      "Luma Studio storefront",
+      "Admin dashboard with store statistics",
+      "Order details with cost breakdown",
+    ],
   },
   nl: {
     title: "Hoi, ik ben Szymon.",
     status: "Beschikbaar voor werk · Oss, NL",
     description: /^Ik bouw webapplicaties met React, TypeScript en Next\.js/,
     links: ["Bekijk projecten", "Neem contact op"],
-    images: ["Homepage van Luma Studio", "Beheerdersdashboard met winkelstatistieken", "Bestelgegevens met kostenoverzicht"],
+    images: [
+      "Homepage van Luma Studio",
+      "Beheerdersdashboard met winkelstatistieken",
+      "Bestelgegevens met kostenoverzicht",
+    ],
   },
 };
 
@@ -182,15 +209,18 @@ async function openHero(t) {
   return { page, hero };
 }
 
-for (const [label, id] of [["View projects", "projekty"], ["Contact me", "kontakt"]]) {
-  test("Hero link scrolls and moves focus: " + label, async t => {
+for (const [label, id] of [
+  ["View projects", "projekty"],
+  ["Contact me", "kontakt"],
+]) {
+  test("Hero link scrolls and moves focus: " + label, async (t) => {
     const { page, hero } = await openHero(t);
     await hero.getByRole("link", { name: label, exact: true }).click();
     await expectSection(page, id);
   });
 }
 
-test("Switching language updates Hero copy, links and image descriptions", async t => {
+test("Switching language updates Hero copy, links and image descriptions", async (t) => {
   const { page, hero } = await openHero(t);
   for (const [lang, copy] of Object.entries(heroCopy)) {
     await page.locator('header button[lang="' + lang + '"]:visible').click();
@@ -199,49 +229,78 @@ test("Switching language updates Hero copy, links and image descriptions", async
     await hero.getByText("Frontend Developer", { exact: true }).waitFor();
     await hero.getByText(copy.description, { exact: true }).waitFor();
     assert.deepEqual(await hero.getByRole("link").allInnerTexts(), copy.links);
-    assert.deepEqual(await hero.getByRole("img").evaluateAll(images => images.map(i => i.alt)), copy.images);
+    assert.deepEqual(
+      await hero
+        .getByRole("img")
+        .evaluateAll((images) => images.map((i) => i.alt)),
+      copy.images,
+    );
   }
 });
 
-test("Hero text, links and Luma screenshots remain visible in both themes", async t => {
+test("Hero text, links and Luma screenshots remain visible in both themes", async (t) => {
   const { page, hero } = await openHero(t);
   for (const theme of ["light", "dark"]) {
-    if (await page.locator("html").getAttribute("data-theme") !== theme) {
-      await page.getByRole("button", { name: "Switch to " + theme + " theme" }).click();
+    if ((await page.locator("html").getAttribute("data-theme")) !== theme) {
+      await page
+        .getByRole("button", { name: "Switch to " + theme + " theme" })
+        .click();
     }
     await page.locator('html[data-theme="' + theme + '"]').waitFor();
     const images = hero.getByRole("img");
     assert.equal(await images.count(), 3);
     for (const img of await images.all()) {
-      await img.evaluate(i => i.decode());
+      await img.evaluate((i) => i.decode());
       assert.ok(await img.isVisible());
     }
     const content = hero.locator("h1, h1 span, p, a");
     assert.equal(await content.count(), 6);
     for (const element of await content.all()) {
       assert.ok(await element.isVisible());
-      assert.ok(await element.evaluate(el => {
-        const style = getComputedStyle(el);
-        const background = style.backgroundColor === "rgba(0, 0, 0, 0)"
-          ? getComputedStyle(document.body).backgroundColor : style.backgroundColor;
-        return el.checkVisibility({ opacityProperty: true }) && style.color !== background;
-      }), await element.innerText());
+      assert.ok(
+        await element.evaluate((el) => {
+          const style = getComputedStyle(el);
+          const background =
+            style.backgroundColor === "rgba(0, 0, 0, 0)"
+              ? getComputedStyle(document.body).backgroundColor
+              : style.backgroundColor;
+          return (
+            el.checkVisibility({ opacityProperty: true }) &&
+            style.color !== background
+          );
+        }),
+        await element.innerText(),
+      );
     }
   }
 });
 
-test("Hero artwork stacks below the copy on mobile and sits beside it on desktop", async t => {
+test("Hero artwork stacks below the copy on mobile and sits beside it on desktop", async (t) => {
   const { page, hero } = await openHero(t);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   for (const width of [320, 390, 768, 1024, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     const copy = await hero.locator("h1").locator("..").boundingBox();
-    const artwork = await hero.locator("img").first().locator("..").boundingBox();
-    assert.ok(width < 1024 ? artwork.y >= copy.y + copy.height : artwork.x >= copy.x + copy.width);
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    const artwork = await hero
+      .locator("img")
+      .first()
+      .locator("..")
+      .boundingBox();
+    assert.ok(
+      width < 1024
+        ? artwork.y >= copy.y + copy.height
+        : artwork.x >= copy.x + copy.width,
+    );
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
+    );
     for (const image of await hero.locator("img").all()) {
       const box = await image.boundingBox();
-      assert.ok(box.x >= 0 && box.x + box.width <= width, "Image outside viewport at " + width);
+      assert.ok(
+        box.x >= 0 && box.x + box.width <= width,
+        "Image outside viewport at " + width,
+      );
     }
   }
 });
@@ -267,67 +326,182 @@ async function openProjects(t) {
   const { page } = await openRoute(t, "/");
   const section = page.locator("#projekty");
   await section.waitFor();
-  const cards = projects.map(({ title }) => section.getByRole("article").filter({
-    has: page.getByRole("heading", { name: title, exact: true }),
-  }));
+  const cards = projects.map(({ title }) =>
+    section.getByRole("article").filter({
+      has: page.getByRole("heading", { name: title, exact: true }),
+    }),
+  );
   return { page, section, cards };
 }
 
-test("Projects shows Luma first and Support Ticket Manager second", async t => {
+test("Projects shows Luma first and Support Ticket Manager second", async (t) => {
   const { section } = await openProjects(t);
   const headings = section.getByRole("article").getByRole("heading");
-  assert.deepEqual(await headings.allInnerTexts(), projects.map(p => p.title));
-  for (const heading of await headings.all()) assert.ok(await heading.isVisible());
+  assert.deepEqual(
+    await headings.allInnerTexts(),
+    projects.map((p) => p.title),
+  );
+  for (const heading of await headings.all())
+    assert.ok(await heading.isVisible());
 });
 
 async function expectExternal(link, url) {
   await link.waitFor();
   assert.equal(await link.getAttribute("href"), url);
   assert.equal(await link.getAttribute("target"), "_blank");
-  const rel = (await link.getAttribute("rel") ?? "").split(/\s+/);
-  for (const token of ["noopener", "noreferrer"]) assert.ok(rel.includes(token), url);
+  const rel = ((await link.getAttribute("rel")) ?? "").split(/\s+/);
+  for (const token of ["noopener", "noreferrer"])
+    assert.ok(rel.includes(token), url);
 }
 
-test("Each project links to its own demo and GitHub repository", async t => {
+test("Each project links to its own demo and GitHub repository", async (t) => {
   const { page, cards } = await openProjects(t);
   await page.locator('header button[lang="pl"]:visible').click();
   for (const [i, card] of cards.entries()) {
-    await expectExternal(card.getByRole("link", { name: "Uruchom demo" }), projects[i].demo);
-    await expectExternal(card.getByRole("link", { name: "Zobacz kod i dokumentację" }), projects[i].code);
+    await expectExternal(
+      card.getByRole("link", { name: "Uruchom demo" }),
+      projects[i].demo,
+    );
+    await expectExternal(
+      card.getByRole("link", { name: "Zobacz kod i dokumentację" }),
+      projects[i].code,
+    );
   }
 });
 
-test("Only TSM offers details, opening in the same tab with a demo link", async t => {
-  const { page, cards: [luma, tsm] } = await openProjects(t);
+test("TSM details open in the same tab and include a demo link", async (t) => {
+  const {
+    page,
+    cards: [, tsm],
+  } = await openProjects(t);
   await page.locator('header button[lang="pl"]:visible').click();
   const details = { name: "Poznaj projekt", exact: true };
   const link = tsm.getByRole("link", details);
   await link.waitFor();
-  await luma.waitFor();
-  assert.equal(await luma.getByRole("link", details).count(), 0);
   assert.equal(await link.getAttribute("href"), "/projekty/tsm/");
   await link.click();
   await page.waitForURL("**/projekty/tsm/");
-  await expectExternal(page.getByRole("link", { name: "Uruchom demo" }), projects[1].demo);
+  await expectExternal(
+    page.getByRole("link", { name: "Uruchom demo" }),
+    projects[1].demo,
+  );
 });
 
-test("Language changes update project copy, actions, technology labels and alt text", async t => {
+test("Language changes update project copy, actions, technology labels and alt text", async (t) => {
   const { page, section, cards } = await openProjects(t);
   for (const lang of ["nl", "en", "pl"]) {
     const texts = translations[lang];
     await page.locator('header button[lang="' + lang + '"]:visible').click();
-    await section.getByRole("heading", { name: texts.projects, exact: true }).waitFor();
+    await section
+      .getByRole("heading", { name: texts.projects, exact: true })
+      .waitFor();
     for (const [i, card] of cards.entries()) {
       const project = projects[i];
       for (const key of project.paragraphs) {
         await card.getByText(texts[key], { exact: true }).waitFor();
       }
-      const actions = [texts.demoLink, texts.codeLink];
-      if (i === 1) actions.push(texts.projectLink);
+      const details = card.getByRole("link", { name: texts.projectLink, exact: true });
+      assert.equal(await details.getAttribute("href"), i === 0 ? "/projekty/luma/" : "/projekty/tsm/");
+      const actions = [texts.demoLink, texts.codeLink, texts.projectLink];
       assert.deepEqual(await card.getByRole("link").allInnerTexts(), actions);
       await card.getByRole("list", { name: texts.technologiesLabel }).waitFor();
-      const image = card.getByRole("img", { name: texts[project.alt], exact: true });
+      const image = card.getByRole("img", {
+        name: texts[project.alt],
+        exact: true,
+      });
       await image.waitFor();
+      await image.evaluate((img) => img.decode());
+    }
+  }
+});
+
+test("Luma project link opens the correct detail page", async (t) => {
+  const {
+    page,
+    cards: [luma],
+  } = await openProjects(t);
+  await page.locator('header button[lang="pl"]:visible').click();
+  await luma.getByRole("link", { name: "Poznaj projekt" }).click();
+  await page.waitForURL("**/projekty/luma/");
+  await page.waitForFunction(() => document.title === "Luma Studio — Szymon Michałek");
+  await page
+    .getByRole("heading", { name: "Luma Studio", exact: true })
+    .waitFor();
+});
+
+async function openLuma(t) {
+  const { page } = await openRoute(t, "/projekty/luma/");
+  await page.locator('header button[lang="pl"]:visible').click();
+  const main = page.getByRole("main");
+  await main.getByRole("heading", { name: "Luma Studio", level: 1 }).waitFor();
+  return { page, main };
+}
+
+test("Back from Luma restores focus and scroll position to Projects", async (t) => {
+  const { page, main } = await openLuma(t);
+  await main.getByRole("link", { name: translations.pl.backProjects }).click();
+  await expectSection(page, "projekty");
+});
+
+test("Luma demo and source open in separate tabs", async (t) => {
+  const { page, main } = await openLuma(t);
+  const original = page.url();
+  for (const [name, url] of [
+    [translations.pl.demoLink, projects[0].demo],
+    [translations.pl.codeLink, projects[0].code],
+  ]) {
+    const link = main.getByRole("link", { name, exact: true });
+    await expectExternal(link, url);
+    // Verify real popup navigation without contacting the external sites.
+    await page.context().route(url + "**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "<title>Test</title>" }),
+    );
+    const [tab] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+    await tab.waitForLoadState();
+    assert.equal(tab.url(), new URL(url).href);
+    assert.equal(page.url(), original);
+    await tab.close();
+  }
+});
+
+const decisions = [
+  ["lumaUrlState", "url-state.webp"],
+  ["lumaSharedLogic", "shared-order-details.webp"],
+  ["lumaErrorHandling", "error-handling.webp"],
+];
+
+test("Luma renders four features and three illustrated decisions in NL, EN and PL", async (t) => {
+  const { page, main } = await openLuma(t);
+  for (const lang of ["nl", "en", "pl"]) {
+    const texts = translations[lang];
+    await page.locator('header button[lang="' + lang + '"]:visible').click();
+    await main.getByText(texts.lumaDescription, { exact: true }).waitFor();
+    await page.waitForFunction(
+      (expected) => document.querySelector('meta[name="description"]')?.content === expected,
+      texts.lumaDescription,
+    );
+    assert.equal(await page.title(), "Luma Studio — Szymon Michałek");
+    assert.deepEqual(await main.getByRole("heading", { level: 2 }).allInnerTexts(), [
+      texts.lumaFeaturesTitle, texts.lumaTechnicalDecisionsTitle, texts.lumaRealizationTitle,
+    ]);
+    const features = ["lumaCatalog", "lumaCheckout", "lumaAccount", "lumaAdmin"];
+    const titles = [...features, ...decisions.map(([key]) => key), "lumaTesting", "lumaContribution"];
+    assert.deepEqual(await main.getByRole("heading", { level: 3 }).allInnerTexts(),
+      titles.map(key => texts[key + "Title"]));
+    for (const key of titles) {
+      await main.getByText(texts[key + "Description"], { exact: true }).waitFor();
+    }
+    for (const name of [texts.backProjects, texts.demoLink, texts.codeLink]) {
+      await main.getByRole("link", { name, exact: true }).waitFor();
+    }
+    assert.equal(await main.getByRole("article").count(), 3);
+    for (const [key, file] of decisions) {
+      const article = main.getByRole("article").filter({
+        has: page.getByRole("heading", { name: texts[key + "Title"], exact: true }),
+      });
+      const image = article.getByRole("img", { name: texts[key + "Alt"], exact: true });
+      await image.waitFor();
+      assert.equal(await image.getAttribute("src"), "/images/projects/luma/" + file);
       await image.evaluate(img => img.decode());
     }
   }

@@ -1,6 +1,7 @@
 import { type Language, translations } from "../i118n/translations";
 import { type Project } from "../data/projects";
 import { ButtonLink } from "./ButtonLink";
+import { TechnologyList } from "./TechnologyList";
 
 export type ProjectCardProps = {
   project: Project;
@@ -30,14 +31,10 @@ export function ProjectCard(props: ProjectCardProps) {
         <p className="mt-3 leading-relaxed text-muted">
           {props.project.description}
         </p>
-        <ul
-          aria-label={texts.technologiesLabel}
-          className="mt-5 flex flex-wrap gap-2 [&>li]:rounded-full [&>li]:border [&>li]:border-border [&>li]:px-3 [&>li]:py-1 [&>li]:text-sm [&>li]:text-muted"
-        >
-          {props.project.technologies.map((technology) => {
-            return <li key={technology}>{technology}</li>;
-          })}
-        </ul>
+        <TechnologyList
+          technologies={props.project.technologies}
+          language={props.language}
+        />
         <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink
             href={props.project.demoUrl}
