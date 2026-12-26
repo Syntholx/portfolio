@@ -34,7 +34,7 @@ test('retired Polish TSM screenshots are absent', () => {
 
 test('React declares home, about, project and fallback routes', () => {
   const source = read('./src/App.tsx');
-  for (const route of ['/', '/o-mnie', '/projekty/tsm/', '*']) {
+  for (const route of ['/', '/o-mnie', '/projekty/tsm/', '/projekty/luma/', '*']) {
     assert.ok(source.includes(`path="${route}"`), route);
   }
 });

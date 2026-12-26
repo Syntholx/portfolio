@@ -62,6 +62,30 @@ type Translation = {
   lumaAdminAlt: string;
   lumaOrderAlt: string;
   tsmDashboardAlt: string;
+  lumaCatalogTitle: string;
+  lumaCatalogDescription: string;
+  lumaCheckoutTitle: string;
+  lumaCheckoutDescription: string;
+  lumaAccountTitle: string;
+  lumaAccountDescription: string;
+  lumaAdminTitle: string;
+  lumaAdminDescription: string;
+  lumaFeaturesTitle: string;
+  lumaUrlStateTitle: string;
+  lumaUrlStateDescription: string;
+  lumaSharedLogicTitle: string;
+  lumaSharedLogicDescription: string;
+  lumaErrorHandlingTitle: string;
+  lumaErrorHandlingDescription: string;
+  lumaUrlStateAlt: string;
+  lumaSharedLogicAlt: string;
+  lumaErrorHandlingAlt: string;
+  lumaTechnicalDecisionsTitle: string;
+  lumaTestingTitle: string;
+  lumaTestingDescription: string;
+  lumaContributionTitle: string;
+  lumaContributionDescription: string;
+  lumaRealizationTitle: string;
 };
 
 export const translations: Record<Language, Translation> = {
@@ -172,6 +196,45 @@ export const translations: Record<Language, Translation> = {
     lumaAdminAlt: "Panel administratora ze statystykami sklepu",
     lumaOrderAlt: "Szczegóły zamówienia z podsumowaniem kosztów",
     tsmDashboardAlt: "Lista zgłoszeń ze statusami i priorytetami",
+
+    lumaCatalogTitle: "Katalog produktów",
+    lumaCatalogDescription:
+      "Wyszukiwanie produktów, filtrowanie według kategorii i dostępności oraz sortowanie według ceny.",
+    lumaCheckoutTitle: "Koszyk i zamówienia",
+    lumaCheckoutDescription:
+      "Wybór wariantów produktów, zarządzanie koszykiem i składanie zamówień z wybraną metodą dostawy.",
+
+    lumaAccountTitle: "Konto klienta",
+    lumaAccountDescription:
+      "Rejestracja, logowanie, zarządzanie adresem dostawy oraz dostęp do historii i szczegółów zamówień.",
+
+    lumaAdminTitle: "Panel administratora",
+    lumaAdminDescription:
+      "Podgląd statystyk, wyszukiwanie i filtrowanie użytkowników oraz przeglądanie szczegółów zamówień.",
+    lumaFeaturesTitle: "Najważniejsze funkcjonalności",
+    lumaUrlStateTitle: "Stan tabeli zapisany w URL",
+    lumaUrlStateDescription:
+      "Przejście do szczegółów zamówienia powodowało utratę ustawień tabeli. Wykorzystałem parametry URL do przechowywania wyszukiwania, sortowania i numeru strony. Dzięki temu administrator po powrocie może kontynuować pracę bez ponownego ustawiania filtrów.",
+    lumaSharedLogicTitle: "Współdzielona logika zamówień",
+    lumaSharedLogicDescription:
+      "Widoki klienta i administratora korzystają z tego samego mechanizmu pobierania szczegółów zamówienia. Wydzieliłem generyczny hook Reacta, który obsługuje pobieranie danych, stan ładowania i błędy, zachowując odpowiednie typowanie dla obu widoków.",
+    lumaErrorHandlingTitle: "Obsługa błędów API",
+    lumaErrorHandlingDescription:
+      "Różne odpowiedzi API wymagają różnych komunikatów. Wykorzystałem własne klasy błędów i operator instanceof, aby rozróżnić brak logowania, niedostępne zamówienie oraz nieoczekiwane problemy. Użytkownik otrzymuje czytelną informację bez ujawniania technicznych szczegółów.",
+    lumaUrlStateAlt:
+      "Tabela zamówień z aktywnym wyszukiwaniem, sortowaniem według kwoty i drugą stroną wyników.",
+    lumaSharedLogicAlt:
+      "Porównanie szczegółów tego samego zamówienia w panelu klienta i administratora.",
+    lumaErrorHandlingAlt:
+      "Komunikat o niedostępnym zamówieniu w panelu klienta.",
+    lumaTechnicalDecisionsTitle: "Decyzje techniczne",
+    lumaTestingTitle: "Testy i jakość",
+    lumaTestingDescription:
+      "Projekt obejmuje testy komponentów i testy integracyjne. Sprawdzają one między innymi współdziałanie filtrowania, sortowania i paginacji, dostęp klientów do własnych zamówień oraz obsługę błędów API.",
+    lumaContributionTitle: "Mój wkład",
+    lumaContributionDescription:
+      "Odpowiadałem głównie za rozwój frontendu, implementację komponentów React, zarządzanie stanem i integrację z API. Backend oraz wdrożenia na VPS realizowałem przy wsparciu AI. Podczas nauki korzystałem z AI również jako mentora, do przeglądu kodu, tworzenia testów i wyjaśniania zagadnień technicznych.",
+    lumaRealizationTitle: "Realizacja projektu",
   },
   nl: {
     projects: "Projecten",
@@ -281,6 +344,44 @@ export const translations: Record<Language, Translation> = {
     lumaOrderAlt: "Bestelgegevens met kostenoverzicht",
     tsmDashboardAlt:
       "Overzicht van supporttickets met statussen en prioriteiten",
+    lumaCatalogTitle: "Productcatalogus",
+    lumaCatalogDescription:
+      "Producten zoeken, filteren op categorie en beschikbaarheid en sorteren op prijs.",
+    lumaCheckoutTitle: "Winkelwagen en bestellen",
+    lumaCheckoutDescription:
+      "Productvarianten kiezen, de winkelwagen beheren en bestellingen plaatsen met een bezorgmethode naar keuze.",
+
+    lumaAccountTitle: "Klantaccount",
+    lumaAccountDescription:
+      "Registreren, inloggen, het bezorgadres beheren en de bestelgeschiedenis en bestelgegevens bekijken.",
+
+    lumaAdminTitle: "Beheerderspaneel",
+    lumaAdminDescription:
+      "Statistieken bekijken, gebruikers zoeken en filteren en bestelgegevens raadplegen.",
+    lumaFeaturesTitle: "Belangrijkste functionaliteiten",
+    lumaUrlStateTitle: "Tabelstatus opgeslagen in de URL",
+    lumaUrlStateDescription:
+      "Bij het openen van een bestelling gingen de tabelinstellingen verloren. Ik heb URL-parameters gebruikt om de zoekopdracht, sorteervolgorde en het paginanummer te bewaren. Zo kan de beheerder na terugkeer verder werken zonder de filters opnieuw in te stellen.",
+    lumaSharedLogicTitle: "Gedeelde logica voor bestellingen",
+    lumaSharedLogicDescription:
+      "De klant- en beheerdersweergave gebruiken dezelfde logica om bestelgegevens op te halen. Ik heb een generieke React-hook gemaakt die het ophalen van gegevens, de laadstatus en foutafhandeling beheert, met behoud van de juiste typen voor beide weergaven.",
+    lumaErrorHandlingTitle: "Foutafhandeling van de API",
+    lumaErrorHandlingDescription:
+      "Verschillende API-antwoorden vragen om verschillende meldingen. Ik heb eigen foutklassen en de instanceof-operator gebruikt om onderscheid te maken tussen een ontbrekende aanmelding, een niet-beschikbare bestelling en onverwachte problemen. De gebruiker krijgt een duidelijke melding zonder technische details.",
+    lumaUrlStateAlt:
+      "Besteltabel met een actieve zoekopdracht, sortering op bedrag en de tweede pagina met resultaten.",
+    lumaSharedLogicAlt:
+      "Vergelijking van dezelfde bestelling in het klantaccount en het beheerderspaneel.",
+    lumaErrorHandlingAlt:
+      "Melding over een niet-beschikbare bestelling in het klantaccount.",
+    lumaTechnicalDecisionsTitle: "Technische keuzes",
+    lumaTestingTitle: "Testen en kwaliteit",
+    lumaTestingDescription:
+      "Het project bevat componenttests en integratietests. Ze controleren onder andere de samenwerking tussen filteren, sorteren en paginering, de toegang van klanten tot hun eigen bestellingen en de afhandeling van API-fouten.",
+    lumaContributionTitle: "Mijn bijdrage",
+    lumaContributionDescription:
+      "Ik was voornamelijk verantwoordelijk voor de frontend, het ontwikkelen van React-componenten, state management en API-integratie. Voor de backend en implementatie op een VPS kreeg ik ondersteuning van AI. Tijdens het leerproces gebruikte ik AI ook als mentor, voor code reviews, het schrijven van tests en het uitleggen van technische onderwerpen.",
+    lumaRealizationTitle: "Projectimplementatie",
   },
   en: {
     projects: "Projects",
@@ -389,5 +490,42 @@ export const translations: Record<Language, Translation> = {
     lumaAdminAlt: "Admin dashboard with store statistics",
     lumaOrderAlt: "Order details with cost breakdown",
     tsmDashboardAlt: "Support tickets with statuses and priorities",
+    lumaCatalogTitle: "Product catalogue",
+    lumaCatalogDescription:
+      "Search for products, filter by category and availability, and sort by price.",
+    lumaCheckoutTitle: "Cart and checkout",
+    lumaCheckoutDescription:
+      "Select product variants, manage the shopping cart and place orders with a preferred delivery method.",
+
+    lumaAccountTitle: "Customer account",
+    lumaAccountDescription:
+      "Register, sign in, manage a delivery address and view order history and details.",
+
+    lumaAdminTitle: "Admin dashboard",
+    lumaAdminDescription:
+      "View statistics, search and filter users, and inspect individual orders.",
+    lumaFeaturesTitle: "Key features",
+    lumaUrlStateTitle: "Table state stored in the URL",
+    lumaUrlStateDescription:
+      "Opening an order caused the table settings to be lost. I used URL parameters to preserve the search query, sort order and page number. Administrators can return to the list and continue working without reapplying their filters.",
+    lumaSharedLogicTitle: "Shared order logic",
+    lumaSharedLogicDescription:
+      "The customer and admin views share the same logic for retrieving order details. I extracted a generic React hook that handles data fetching, loading states and errors while preserving type safety for both views.",
+    lumaErrorHandlingTitle: "API error handling",
+    lumaErrorHandlingDescription:
+      "Different API responses require different messages. I used custom error classes and the instanceof operator to distinguish between unauthenticated requests, unavailable orders and unexpected failures. Users receive clear feedback without being exposed to technical details.",
+    lumaUrlStateAlt:
+      "Orders table with an active search, sorting by total and the second page of results.",
+    lumaSharedLogicAlt:
+      "Comparison of the same order details in the customer and administrator views.",
+    lumaErrorHandlingAlt: "Order unavailable message in the customer account.",
+    lumaTechnicalDecisionsTitle: "Technical decisions",
+    lumaTestingTitle: "Testing and quality",
+    lumaTestingDescription:
+      "The project includes component and integration tests covering how filtering, sorting and pagination work together, customer access to their own orders, and API error handling.",
+    lumaContributionTitle: "My contribution",
+    lumaContributionDescription:
+      "I was primarily responsible for frontend development, including React components, state management and API integration. I worked on the backend and VPS deployments with AI assistance. I also used AI as a learning mentor for code reviews, writing tests and understanding technical concepts.",
+    lumaRealizationTitle: "Project implementation",
   },
 };

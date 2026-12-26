@@ -3,10 +3,13 @@ import { Footer } from "./components/Footer";
 import { HomePage } from "./pages/HomePage";
 import { Routes, Route, useLocation } from "react-router";
 import { TsmProjectPage } from "./pages/TsmProjectPage";
+import { LumaProjectPage } from "./pages/LumaProjectPage";
 import { AboutPage } from "./pages/AboutPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { useEffect, useState } from "react";
 import { type Language, translations } from "./i118n/translations";
+import { getProjects } from "./data/projects";
+
 export function App() {
   const location = useLocation();
   const [language, setLanguage] = useState<Language>(() => {
@@ -32,14 +35,14 @@ export function App() {
     const path = location.pathname.replace(/\/$/, "") || "/";
     const isHome = path === "/";
     const isAbout = path === "/o-mnie";
-    const isProject = path === "/projekty/tsm";
+    const project = getProjects(language).find(
+      (item) => item.detailsUrl?.replace(/\/$/, "") === path,
+    );
     const title = isHome
       ? "React & TypeScript"
       : isAbout
         ? texts.about
-        : isProject
-          ? "Support Ticket Manager"
-          : texts.notFoundTitle;
+        : (project?.name ?? texts.notFoundTitle);
     document.title = `${title} — Szymon Michałek`;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
@@ -48,9 +51,9 @@ export function App() {
         ? texts.homeMeta
         : isAbout
           ? texts.aboutMeta
-          : isProject
+          : project?.id === "support-ticket-manager"
             ? texts.projectMeta
-            : texts.notFoundDescription,
+            : (project?.description ?? texts.notFoundDescription),
     );
   }, [language, location.pathname]);
   useEffect(() => {
@@ -79,6 +82,10 @@ export function App() {
             element={<TsmProjectPage language={language} />}
           />
           <Route path="/o-mnie" element={<AboutPage language={language} />} />
+          <Route
+            path="/projekty/luma/"
+            element={<LumaProjectPage language={language} />}
+          />
           <Route path="*" element={<NotFoundPage language={language} />} />
         </Routes>
       </main>

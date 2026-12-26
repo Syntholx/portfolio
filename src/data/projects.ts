@@ -26,6 +26,7 @@ export function getProjects(language: Language): Project[] {
       contribution: texts.lumaContribution,
       demoUrl: "https://luma.szymon-michalek.dev",
       githubUrl: "https://github.com/Syntholx/luma-studio",
+      detailsUrl: "/projekty/luma/",
       technologies: [
         "React",
         "TypeScript",
