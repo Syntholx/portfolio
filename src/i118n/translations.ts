@@ -34,12 +34,10 @@ type Translation = {
   backHome: string;
   aboutTitle: string;
   aboutIntro: string;
-  buildTitle: string;
-  buildDescription: string;
+  journeyTitle: string;
+  journeyDescription: string;
   workTitle: string;
   workDescription: string;
-  areasLabel: string;
-  areas: string[];
   projectKicker: string;
   projectIntro: string;
   projectStatus: string;
@@ -96,11 +94,14 @@ type Translation = {
   skillsToolsTitle: string;
   skillsToolsDescription: string;
   technologyStripLabel: string;
+  contactTitle: string;
+  socialLinksLabel: string;
 };
 
 export const translations: Record<Language, Translation> = {
   pl: {
     projects: "Projekty",
+    socialLinksLabel: "Profile społecznościowe",
     heroRole: "Frontend Developer",
     openToWork: "Otwarty na oferty pracy · Oss, NL",
     contactMe: "Skontaktuj się",
@@ -116,7 +117,9 @@ export const translations: Record<Language, Translation> = {
     darkTheme: "Włącz ciemny motyw",
     lightTheme: "Włącz jasny motyw",
     viewProjects: "Zobacz projekty",
-    contactDescription: "Chcesz porozmawiać o projekcie lub współpracy?",
+    contactDescription:
+      "Szukasz frontend developera do swojego zespołu? Masz pomysł na projekt lub pytanie dotyczące mojej pracy? Chętnie porozmawiam.",
+    contactTitle: "Porozmawiajmy o współpracy",
     emailLink: "Napisz do mnie",
     copyEmail: "Kopiuj adres",
     emailCopied: "Adres e-mail został skopiowany.",
@@ -141,17 +144,15 @@ export const translations: Record<Language, Translation> = {
     notFoundDescription:
       "Podany adres nie istnieje. Wróć na stronę główną, aby zobaczyć projekty.",
     backHome: "Wróć na stronę główną",
-    aboutTitle: "Lubię budować rzeczy, które działają.",
+    aboutTitle: "Cześć, jestem Szymon.",
     aboutIntro:
-      "Jestem Szymon. Rozwijam się we frontendzie, tworząc aplikacje w React i TypeScript. Lubię moment, w którym interfejs przestaje być samym widokiem i zaczyna odpowiadać na działania użytkownika.",
-    buildTitle: "Co tworzę",
-    buildDescription:
-      "Pracuję nad interfejsami z formularzami, nawigacją i danymi z API. W Support Ticket Managerze połączyłem frontend z backendem ASP.NET Core, który rozwijałem wcześniej w C#.",
+      "Mieszkam w Oss w Holandii. Tworzę aplikacje internetowe w React, TypeScript i Next.js. Szukam pierwszej pracy jako Junior Frontend Developer, w której będę mógł rozwijać swoje umiejętności i zdobywać doświadczenie w zespole.",
+    journeyTitle: "Moja droga do programowania",
+    journeyDescription:
+      "Po blisko dziesięciu latach pracy w logistyce postanowiłem zmienić kierunek zawodowy. Naukę programowania zacząłem od C#, a z czasem odkryłem frontend. Lubię od razu widzieć efekty swojej pracy. Najwięcej satysfakcji daje mi obserwowanie, jak ktoś korzysta z funkcji, którą stworzyłem.",
     workTitle: "Jak pracuję",
     workDescription:
-      "Dzielę zadania na mniejsze kroki i korzystam z dokumentacji. Sprawdzam nie tylko poprawny przebieg, ale też błędy, wolne połączenie i zachowanie na telefonie. Testy automatyczne pomagają mi wracać do tych samych przypadków po zmianach kodu.",
-    areasLabel: "Obszary pracy",
-    areas: ["React i TypeScript", "Integracja API", "Testowanie"],
+      "Najwięcej uczę się, rozwijając własne projekty. W Luma Studio i Support Ticket Managerze przechodzę przez kolejne etapy tworzenia aplikacji, od planowania po wdrożenie. Korzystam z Gita, GitHuba i testów automatycznych. Dbam o czytelność kodu, responsywność i dostępność interfejsów.",
     projectKicker: "Projekt aplikacji webowej",
     projectIntro:
       "Od zgłoszenia problemu do zakończenia obsługi. Aplikacja łączy panel użytkownika i narzędzia pracownika wsparcia we wspólnym przepływie pracy — z aktualnym statusem, priorytetem i archiwum spraw.",
@@ -266,6 +267,7 @@ export const translations: Record<Language, Translation> = {
   },
   nl: {
     projects: "Projecten",
+    socialLinksLabel: "Sociale profielen",
     about: "Over mij",
     openMenu: "Menu openen",
     closeMenu: "Menu sluiten",
@@ -281,7 +283,9 @@ export const translations: Record<Language, Translation> = {
     darkTheme: "Donker thema inschakelen",
     lightTheme: "Licht thema inschakelen",
     viewProjects: "Bekijk projecten",
-    contactDescription: "Wil je praten over een project of samenwerking?",
+    contactTitle: "Laten we samenwerken",
+    contactDescription:
+      "Zoek je een frontend developer voor je team? Heb je een project in gedachten of een vraag over mijn werk? Ik hoor graag van je.",
     emailLink: "Stuur me een e-mail",
     copyEmail: "E-mailadres kopiëren",
     emailCopied: "Het e-mailadres is gekopieerd.",
@@ -306,17 +310,15 @@ export const translations: Record<Language, Translation> = {
     notFoundDescription:
       "Dit adres bestaat niet. Ga terug naar de startpagina om de projecten te bekijken.",
     backHome: "Terug naar de startpagina",
-    aboutTitle: "Ik bouw graag dingen die werken.",
+    aboutTitle: "Hoi, ik ben Szymon.",
     aboutIntro:
-      "Ik ben Szymon. Ik ontwikkel mijn frontendvaardigheden door applicaties met React en TypeScript te bouwen. Ik houd van het moment waarop een interface meer wordt dan een scherm en reageert op wat de gebruiker doet.",
-    buildTitle: "Wat ik bouw",
-    buildDescription:
-      "Ik werk aan interfaces met formulieren, navigatie en gegevens uit API’s. In Support Ticket Manager heb ik de frontend gekoppeld aan een ASP.NET Core-backend die ik eerder in C# ontwikkelde.",
+      "Ik woon in Oss, Nederland. Ik bouw webapplicaties met React, TypeScript en Next.js. Ik zoek mijn eerste baan als junior frontend developer, waarin ik mijn vaardigheden verder kan ontwikkelen en ervaring kan opdoen in een team.",
+    journeyTitle: "Mijn weg naar softwareontwikkeling",
+    journeyDescription:
+      "Na bijna tien jaar in de logistiek besloot ik een andere richting in te slaan. Ik begon met programmeren in C# en ontdekte gaandeweg frontend development. Ik vind het fijn dat ik meteen het resultaat van mijn werk zie. Het geeft me vooral voldoening om te zien hoe iemand een functie gebruikt die ik zelf heb gebouwd.",
     workTitle: "Hoe ik werk",
     workDescription:
-      "Ik verdeel taken in kleinere stappen en gebruik documentatie. Ik controleer niet alleen het normale verloop, maar ook fouten, trage verbindingen en de weergave op een telefoon. Geautomatiseerde tests helpen me dezelfde scenario’s na codewijzigingen opnieuw te controleren.",
-    areasLabel: "Werkgebieden",
-    areas: ["React en TypeScript", "API-integratie", "Testen"],
+      "Ik leer het meest door aan mijn eigen projecten te werken. Bij Luma Studio en Support Ticket Manager doorloop ik alle fasen van de ontwikkeling, van planning tot deployment. Ik gebruik Git, GitHub en geautomatiseerde tests en besteed aandacht aan leesbare code, responsive design en toegankelijkheid.",
     projectKicker: "Webapplicatieproject",
     projectIntro:
       "Van het melden van een probleem tot het afronden van de behandeling. De applicatie verbindt een gebruikerspaneel met de tools van supportmedewerkers in één werkproces, met een actuele status, prioriteit en ticketarchief.",
@@ -446,7 +448,9 @@ export const translations: Record<Language, Translation> = {
     darkTheme: "Switch to dark theme",
     lightTheme: "Switch to light theme",
     viewProjects: "View projects",
-    contactDescription: "Would you like to discuss a project or collaboration?",
+    contactDescription:
+      "Looking for a frontend developer to join your team? Have a project in mind or a question about my work? I'd love to hear from you.",
+    contactTitle: "Let's work together",
     emailLink: "Email me",
     copyEmail: "Copy email address",
     emailCopied: "Email address copied.",
@@ -471,17 +475,15 @@ export const translations: Record<Language, Translation> = {
     notFoundDescription:
       "This address does not exist. Return to the home page to explore the projects.",
     backHome: "Back to home",
-    aboutTitle: "I like building things that work.",
+    aboutTitle: "Hi, I'm Szymon.",
     aboutIntro:
-      "I’m Szymon. I’m developing my frontend skills by building applications with React and TypeScript. I enjoy the moment when an interface becomes more than a static view and starts responding to what users do.",
-    buildTitle: "What I build",
-    buildDescription:
-      "I work on interfaces with forms, navigation and API data. In Support Ticket Manager, I connected the frontend to an ASP.NET Core backend that I had previously developed in C#.",
+      "I'm based in Oss, the Netherlands. I build web applications with React, TypeScript and Next.js. I'm looking for my first role as a Junior Frontend Developer, where I can develop my skills and gain experience working in a team.",
+    journeyTitle: "My journey into development",
+    journeyDescription:
+      "After nearly ten years in logistics, I decided to change careers. I started learning to code with C# and eventually discovered frontend development. I like seeing the results of my work right away. The most rewarding part is watching someone use a feature I built.",
     workTitle: "How I work",
     workDescription:
-      "I break tasks into smaller steps and use documentation. I check not only the happy path, but also errors, slow connections and behaviour on a phone. Automated tests help me revisit the same scenarios after code changes.",
-    areasLabel: "Areas of work",
-    areas: ["React and TypeScript", "API integration", "Testing"],
+      "I learn most by building my own projects. With Luma Studio and Support Ticket Manager, I work through each stage of application development, from planning to deployment. I use Git, GitHub and automated tests, with a focus on readable code, responsive design and accessibility.",
     projectKicker: "Web application project",
     projectIntro:
       "From reporting a problem to completing its resolution workflow. The application connects a user dashboard with support staff tools in a shared workflow, with an up-to-date status, priority and ticket archive.",
@@ -591,5 +593,6 @@ export const translations: Record<Language, Translation> = {
     skillsToolsDescription:
       "I used Git and GitHub throughout the development of Luma Studio and deployed the application to a VPS using Docker.",
     technologyStripLabel: "Core technologies",
+    socialLinksLabel: "Social profiles",
   },
 };

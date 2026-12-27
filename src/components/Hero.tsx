@@ -2,6 +2,7 @@ import { type Language, translations } from "../i118n/translations";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "./ButtonLink";
 import { HeroShowcase } from "./HeroShowcase";
+import { Availability } from "./Availability";
 
 export function Hero(prop: { language: Language }) {
   const texts = translations[prop.language];
@@ -15,13 +16,8 @@ export function Hero(prop: { language: Language }) {
             {texts.heroRole}
           </span>
         </h1>
-        <p className="mt-4 flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-success"
-          />
-          {texts.openToWork}
-        </p>
+        <Availability language={prop.language} className="mt-6" />
+
         <p className="mt-6 text-description max-w-[680px] text-muted leading-relaxed">
           {texts.heroDescription}
         </p>
