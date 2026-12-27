@@ -2,6 +2,7 @@
 import { Menu, X } from "lucide-react";
 import { type Language, translations } from "../i118n/translations";
 import { NavigationLinks } from "./NavigationLinks";
+import { Monogram } from "./Monogram";
 
 export function Header(props: {
   language: Language;
@@ -45,9 +46,9 @@ export function Header(props: {
           <a
             href="/"
             aria-label={texts.backHome}
-            className="inline-flex min-h-11 items-center font-black tracking-tight text-3xl text-heading"
+            className="inline-flex min-h-11 items-center"
           >
-            SM<span className="text-primary">.</span>
+            <Monogram className="text-3xl" />
           </a>
           <button
             type="button"

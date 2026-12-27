@@ -89,7 +89,7 @@ export function App() {
           <Route path="*" element={<NotFoundPage language={language} />} />
         </Routes>
       </main>
-      <Footer />
+      <Footer language={language} />
     </div>
   );
 }

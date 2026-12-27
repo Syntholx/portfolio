@@ -13,11 +13,12 @@ export type FeatureCardProps = {
   linkAddress?: string;
   linkText?: string;
   projectName?: string;
+  heading?: "h2" | "h3";
 };
 
 export function FeatureCard(props: FeatureCardProps) {
   const Icon = props.icon;
-
+  const Heading = props.heading ?? "h3";
   return (
     <div className="rounded-card border border-border shadow-card p-6 flex flex-col bg-surface gap-2">
       <Icon
@@ -26,7 +27,7 @@ export function FeatureCard(props: FeatureCardProps) {
         className="text-primary"
         aria-hidden="true"
       />
-      <h3 className="font-semibold text-lg">{props.title}</h3>
+      <Heading className="font-semibold text-lg">{props.title}</Heading>
       <p className="leading-relaxed text-muted">{props.description}</p>
       {props.technologies && props.language && (
         <TechnologyList

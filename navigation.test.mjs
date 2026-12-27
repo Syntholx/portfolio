@@ -560,22 +560,35 @@ test("displays all four core technologies in the technology strip", async (t) =>
   ]);
 });
 
-
 const skillExamples = [
-  ["skillsFrontend", ["React", "Tailwind CSS", "Next.js", "TypeScript"], "luma"],
-  ["skillsBackend", ["ASP.NET Core", "EF Core", "SQL Server", "REST API"], "tsm"],
+  [
+    "skillsFrontend",
+    ["React", "Tailwind CSS", "Next.js", "TypeScript"],
+    "luma",
+  ],
+  [
+    "skillsBackend",
+    ["ASP.NET Core", "EF Core", "SQL Server", "REST API"],
+    "tsm",
+  ],
   ["skillsTesting", ["Vitest", "React Testing Library"], "luma"],
   ["skillsTools", ["Docker", "VPS", "GitHub", "Git"], "luma"],
 ];
 
 function skillsSection(page, texts) {
   return page.locator("main section").filter({
-    has: page.getByRole("heading", { level: 2, name: texts.skillsTitle, exact: true }),
+    has: page.getByRole("heading", {
+      level: 2,
+      name: texts.skillsTitle,
+      exact: true,
+    }),
   });
 }
 
 function skillCard(section, title) {
-  return section.getByRole("heading", { level: 3, name: title, exact: true }).locator("..");
+  return section
+    .getByRole("heading", { level: 3, name: title, exact: true })
+    .locator("..");
 }
 
 test("each skill category lists its technologies", async (t) => {
@@ -586,7 +599,10 @@ test("each skill category lists its technologies", async (t) => {
   for (const [key, technologies] of skillExamples) {
     const card = skillCard(section, texts[key + "Title"]);
     const list = card.getByRole("list", { name: texts.technologiesLabel });
-    assert.deepEqual(await list.getByRole("listitem").allInnerTexts(), technologies);
+    assert.deepEqual(
+      await list.getByRole("listitem").allInnerTexts(),
+      technologies,
+    );
   }
 });
 
@@ -597,7 +613,10 @@ test("each skill links to the matching project with an accessible name", async (
   for (const [key, , slug] of skillExamples) {
     const card = skillCard(section, texts[key + "Title"]);
     const project = slug === "tsm" ? "Support Ticket Manager" : "Luma Studio";
-    const link = card.getByRole("link", { name: texts.projectLink + " " + project, exact: true });
+    const link = card.getByRole("link", {
+      name: texts.projectLink + " " + project,
+      exact: true,
+    });
     await link.waitFor();
     assert.equal(await link.getAttribute("href"), "/projekty/" + slug + "/");
   }
@@ -608,11 +627,15 @@ test("switching NL, EN and PL translates the strip and skill cards", async (t) =
   for (const lang of ["nl", "en", "pl"]) {
     const texts = translations[lang];
     await page.locator('header button[lang="' + lang + '"]:visible').click();
-    await page.getByRole("list", { name: texts.technologyStripLabel, exact: true }).waitFor();
+    await page
+      .getByRole("list", { name: texts.technologyStripLabel, exact: true })
+      .waitFor();
     const section = skillsSection(page, texts);
     for (const [key] of skillExamples) {
       const card = skillCard(section, texts[key + "Title"]);
-      await card.getByText(texts[key + "Description"], { exact: true }).waitFor();
+      await card
+        .getByText(texts[key + "Description"], { exact: true })
+        .waitFor();
       assert.equal(await card.getByRole("link").innerText(), texts.projectLink);
     }
   }
@@ -627,3 +650,86 @@ test("core technology names remain visible on mobile with reduced motion", async
     await strip.getByText(name, { exact: true }).waitFor();
   }
 });
+test("About page links to projects and contact sections", async (t) => {
+  const { page } = await openRoute(t, "/o-mnie");
+  const projectsLink = page.getByRole("link", { name: "Zobacz projekty" });
+  assert.equal(await projectsLink.getAttribute("href"), "/#projekty");
+  const contactLink = page.getByRole("link", { name: "Skontaktuj się" });
+  assert.equal(await contactLink.getAttribute("href"), "/#kontakt");
+});
+
+
+for (const denied of [false, true]) {
+  const outcome = denied ? "reports clipboard errors" : "confirms the copied address";
+  test("Contact " + outcome, async (t) => {
+    const { page } = await openRoute(t, "/");
+    const contact = page.locator("#kontakt");
+    const email = "contact@szymon-michalek.dev";
+    const mail = contact.getByRole("link", { name: translations.pl.emailLink });
+    assert.equal(await mail.getAttribute("href"), "mailto:" + email);
+
+    await page.evaluate((denied) => {
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          async writeText(value) {
+            window.attemptedCopy = value;
+            if (denied) throw new DOMException("Denied", "NotAllowedError");
+          },
+        },
+      });
+    }, denied);
+    await contact.getByRole("button", { name: translations.pl.copyEmail }).click();
+    const message = denied ? translations.pl.emailCopyError : translations.pl.emailCopied;
+    await contact.getByRole("status").getByText(message, { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => window.attemptedCopy), email);
+  });
+}
+
+test("Footer lists only GitHub and LinkedIn", async (t) => {
+  const { page } = await openRoute(t, "/o-mnie");
+  const footer = page.getByRole("contentinfo");
+  assert.deepEqual(await footer.getByRole("link").allInnerTexts(), ["GitHub", "LinkedIn"]);
+  for (const [name, url] of [
+    ["GitHub", "https://github.com/Syntholx"],
+    ["LinkedIn", "https://www.linkedin.com/in/szymon-micha%C5%82ek-19aa50213/"],
+  ]) {
+    const link = footer.getByRole("link", { name, exact: true });
+    assert.equal(await link.getAttribute("href"), url);
+    assert.equal(await link.getAttribute("target"), "_blank");
+  }
+});
+
+for (const [section, route] of [["About", "/o-mnie"], ["Contact", "/"]]) {
+  test(section + " translates content and downloads the correct CV in NL, EN and PL", async (t) => {
+    const { page } = await openRoute(t, route);
+    const about = section === "About";
+    const content = page.locator(about ? "main" : "#kontakt");
+    for (const lang of ["nl", "en", "pl"]) {
+      await page.locator('header button[lang="' + lang + '"]:visible').click();
+      const texts = translations[lang];
+      const headings = about
+        ? [texts.aboutTitle, texts.journeyTitle, texts.workTitle]
+        : [texts.contactTitle];
+      for (const name of headings) {
+        await content.getByRole("heading", { name, exact: true }).waitFor();
+      }
+      const paragraphs = about
+        ? [texts.aboutIntro, texts.journeyDescription, texts.workDescription]
+        : [texts.contactDescription];
+      for (const text of paragraphs) {
+        await content.getByText(text, { exact: true }).waitFor();
+      }
+      const cv = lang === "nl" ? "nl" : "en";
+      const list = content.getByRole("list", { name: texts.socialLinksLabel });
+      const link = list.getByRole("link", { name: "CV (" + cv.toUpperCase() + ")", exact: true });
+      const filename = "cv-" + cv + ".pdf";
+      assert.equal(await link.getAttribute("href"), "/documents/" + filename);
+      const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+      assert.equal(download.suggestedFilename(), filename);
+      const stream = await download.createReadStream();
+      const chunks = [];
+      for await (const chunk of stream) chunks.push(chunk);
+      assert.equal(Buffer.concat(chunks).subarray(0, 5).toString(), "%PDF-");
+    }
+  });
+}
