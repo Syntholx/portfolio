@@ -86,6 +86,16 @@ type Translation = {
   lumaContributionTitle: string;
   lumaContributionDescription: string;
   lumaRealizationTitle: string;
+  skillsTitle: string;
+  skillsFrontendTitle: string;
+  skillsFrontendDescription: string;
+  skillsBackendTitle: string;
+  skillsBackendDescription: string;
+  skillsTestingTitle: string;
+  skillsTestingDescription: string;
+  skillsToolsTitle: string;
+  skillsToolsDescription: string;
+  technologyStripLabel: string;
 };
 
 export const translations: Record<Language, Translation> = {
@@ -235,6 +245,24 @@ export const translations: Record<Language, Translation> = {
     lumaContributionDescription:
       "Odpowiadałem głównie za rozwój frontendu, implementację komponentów React, zarządzanie stanem i integrację z API. Backend oraz wdrożenia na VPS realizowałem przy wsparciu AI. Podczas nauki korzystałem z AI również jako mentora, do przeglądu kodu, tworzenia testów i wyjaśniania zagadnień technicznych.",
     lumaRealizationTitle: "Realizacja projektu",
+    skillsTitle: "Umiejętności w praktyce",
+
+    skillsFrontendTitle: "Frontend",
+    skillsFrontendDescription:
+      "W Luma Studio stworzyłem responsywny katalog produktów, koszyk oraz panel administratora z filtrowaniem, sortowaniem i paginacją.",
+
+    skillsBackendTitle: "Backend i API",
+    skillsBackendDescription:
+      "W Support Ticket Manager wykorzystałem REST API do obsługi zgłoszeń, zarządzania ich statusami i kontroli dostępu użytkowników.",
+
+    skillsTestingTitle: "Testowanie",
+    skillsTestingDescription:
+      "W Luma Studio testowałem komponenty, obsługę błędów API oraz współdziałanie filtrowania, sortowania i paginacji.",
+
+    skillsToolsTitle: "Narzędzia i wdrożenia",
+    skillsToolsDescription:
+      "Przy rozwoju Luma Studio korzystałem z Git i GitHub, a aplikację wdrażałem na serwerze VPS za pomocą Dockera.",
+    technologyStripLabel: "Główne technologie",
   },
   nl: {
     projects: "Projecten",
@@ -382,6 +410,24 @@ export const translations: Record<Language, Translation> = {
     lumaContributionDescription:
       "Ik was voornamelijk verantwoordelijk voor de frontend, het ontwikkelen van React-componenten, state management en API-integratie. Voor de backend en implementatie op een VPS kreeg ik ondersteuning van AI. Tijdens het leerproces gebruikte ik AI ook als mentor, voor code reviews, het schrijven van tests en het uitleggen van technische onderwerpen.",
     lumaRealizationTitle: "Projectimplementatie",
+    skillsTitle: "Vaardigheden in de praktijk",
+
+    skillsFrontendTitle: "Frontend",
+    skillsFrontendDescription:
+      "Voor Luma Studio ontwikkelde ik een responsieve productcatalogus, een winkelwagen en een beheerpaneel met filters, sortering en paginering.",
+
+    skillsBackendTitle: "Backend en API",
+    skillsBackendDescription:
+      "In Support Ticket Manager gebruikte ik een REST API om tickets te beheren, hun status bij te werken en de gebruikerstoegang te regelen.",
+
+    skillsTestingTitle: "Testen",
+    skillsTestingDescription:
+      "In Luma Studio testte ik componenten, de afhandeling van API-fouten en de samenwerking tussen filters, sortering en paginering.",
+
+    skillsToolsTitle: "Tools en deployment",
+    skillsToolsDescription:
+      "Tijdens de ontwikkeling van Luma Studio gebruikte ik Git en GitHub en implementeerde ik de applicatie op een VPS met Docker.",
+    technologyStripLabel: "Belangrijkste technologieën",
   },
   en: {
     projects: "Projects",
@@ -527,5 +573,23 @@ export const translations: Record<Language, Translation> = {
     lumaContributionDescription:
       "I was primarily responsible for frontend development, including React components, state management and API integration. I worked on the backend and VPS deployments with AI assistance. I also used AI as a learning mentor for code reviews, writing tests and understanding technical concepts.",
     lumaRealizationTitle: "Project implementation",
+    skillsTitle: "Skills in practice",
+
+    skillsFrontendTitle: "Frontend",
+    skillsFrontendDescription:
+      "In Luma Studio, I built a responsive product catalogue, shopping cart and admin panel with filtering, sorting and pagination.",
+
+    skillsBackendTitle: "Backend and API",
+    skillsBackendDescription:
+      "In Support Ticket Manager, I used a REST API to manage support tickets, update their status and control user access.",
+
+    skillsTestingTitle: "Testing",
+    skillsTestingDescription:
+      "In Luma Studio, I tested components, API error handling and how filtering, sorting and pagination work together.",
+
+    skillsToolsTitle: "Tools and deployment",
+    skillsToolsDescription:
+      "I used Git and GitHub throughout the development of Luma Studio and deployed the application to a VPS using Docker.",
+    technologyStripLabel: "Core technologies",
   },
 };

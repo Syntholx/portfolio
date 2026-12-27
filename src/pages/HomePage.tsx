@@ -4,6 +4,8 @@ import { translations } from "../i118n/translations";
 import { useState } from "react";
 import { Hero } from "../components/Hero";
 import { getProjects } from "../data/projects";
+import { TechnologyStrip } from "../components/TechnologyStrip";
+import { SkillsSection } from "../components/SkillsSection";
 
 const contactEmail = "contact@szymon-michalek.dev";
 
@@ -31,6 +33,7 @@ export function HomePage(prop: { language: Language }) {
   return (
     <>
       <Hero language={prop.language} />
+      <TechnologyStrip language={prop.language} />
 
       <section
         id="projekty"
@@ -53,6 +56,7 @@ export function HomePage(prop: { language: Language }) {
           })}
         </div>
       </section>
+      <SkillsSection language={prop.language} />
       <section
         id="kontakt"
         className="border-t border-border py-section"

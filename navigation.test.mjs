@@ -400,8 +400,14 @@ test("Language changes update project copy, actions, technology labels and alt t
       for (const key of project.paragraphs) {
         await card.getByText(texts[key], { exact: true }).waitFor();
       }
-      const details = card.getByRole("link", { name: texts.projectLink, exact: true });
-      assert.equal(await details.getAttribute("href"), i === 0 ? "/projekty/luma/" : "/projekty/tsm/");
+      const details = card.getByRole("link", {
+        name: texts.projectLink,
+        exact: true,
+      });
+      assert.equal(
+        await details.getAttribute("href"),
+        i === 0 ? "/projekty/luma/" : "/projekty/tsm/",
+      );
       const actions = [texts.demoLink, texts.codeLink, texts.projectLink];
       assert.deepEqual(await card.getByRole("link").allInnerTexts(), actions);
       await card.getByRole("list", { name: texts.technologiesLabel }).waitFor();
@@ -423,7 +429,9 @@ test("Luma project link opens the correct detail page", async (t) => {
   await page.locator('header button[lang="pl"]:visible').click();
   await luma.getByRole("link", { name: "Poznaj projekt" }).click();
   await page.waitForURL("**/projekty/luma/");
-  await page.waitForFunction(() => document.title === "Luma Studio — Szymon Michałek");
+  await page.waitForFunction(
+    () => document.title === "Luma Studio — Szymon Michałek",
+  );
   await page
     .getByRole("heading", { name: "Luma Studio", exact: true })
     .waitFor();
@@ -454,7 +462,10 @@ test("Luma demo and source open in separate tabs", async (t) => {
     await expectExternal(link, url);
     // Verify real popup navigation without contacting the external sites.
     await page.context().route(url + "**", (route) =>
-      route.fulfill({ contentType: "text/html", body: "<title>Test</title>" }),
+      route.fulfill({
+        contentType: "text/html",
+        body: "<title>Test</title>",
+      }),
     );
     const [tab] = await Promise.all([page.waitForEvent("popup"), link.click()]);
     await tab.waitForLoadState();
@@ -477,19 +488,40 @@ test("Luma renders four features and three illustrated decisions in NL, EN and P
     await page.locator('header button[lang="' + lang + '"]:visible').click();
     await main.getByText(texts.lumaDescription, { exact: true }).waitFor();
     await page.waitForFunction(
-      (expected) => document.querySelector('meta[name="description"]')?.content === expected,
+      (expected) =>
+        document.querySelector('meta[name="description"]')?.content ===
+        expected,
       texts.lumaDescription,
     );
     assert.equal(await page.title(), "Luma Studio — Szymon Michałek");
-    assert.deepEqual(await main.getByRole("heading", { level: 2 }).allInnerTexts(), [
-      texts.lumaFeaturesTitle, texts.lumaTechnicalDecisionsTitle, texts.lumaRealizationTitle,
-    ]);
-    const features = ["lumaCatalog", "lumaCheckout", "lumaAccount", "lumaAdmin"];
-    const titles = [...features, ...decisions.map(([key]) => key), "lumaTesting", "lumaContribution"];
-    assert.deepEqual(await main.getByRole("heading", { level: 3 }).allInnerTexts(),
-      titles.map(key => texts[key + "Title"]));
+    assert.deepEqual(
+      await main.getByRole("heading", { level: 2 }).allInnerTexts(),
+      [
+        texts.lumaFeaturesTitle,
+        texts.lumaTechnicalDecisionsTitle,
+        texts.lumaRealizationTitle,
+      ],
+    );
+    const features = [
+      "lumaCatalog",
+      "lumaCheckout",
+      "lumaAccount",
+      "lumaAdmin",
+    ];
+    const titles = [
+      ...features,
+      ...decisions.map(([key]) => key),
+      "lumaTesting",
+      "lumaContribution",
+    ];
+    assert.deepEqual(
+      await main.getByRole("heading", { level: 3 }).allInnerTexts(),
+      titles.map((key) => texts[key + "Title"]),
+    );
     for (const key of titles) {
-      await main.getByText(texts[key + "Description"], { exact: true }).waitFor();
+      await main
+        .getByText(texts[key + "Description"], { exact: true })
+        .waitFor();
     }
     for (const name of [texts.backProjects, texts.demoLink, texts.codeLink]) {
       await main.getByRole("link", { name, exact: true }).waitFor();
@@ -497,12 +529,101 @@ test("Luma renders four features and three illustrated decisions in NL, EN and P
     assert.equal(await main.getByRole("article").count(), 3);
     for (const [key, file] of decisions) {
       const article = main.getByRole("article").filter({
-        has: page.getByRole("heading", { name: texts[key + "Title"], exact: true }),
+        has: page.getByRole("heading", {
+          name: texts[key + "Title"],
+          exact: true,
+        }),
       });
-      const image = article.getByRole("img", { name: texts[key + "Alt"], exact: true });
+      const image = article.getByRole("img", {
+        name: texts[key + "Alt"],
+        exact: true,
+      });
       await image.waitFor();
-      assert.equal(await image.getAttribute("src"), "/images/projects/luma/" + file);
-      await image.evaluate(img => img.decode());
+      assert.equal(
+        await image.getAttribute("src"),
+        "/images/projects/luma/" + file,
+      );
+      await image.evaluate((img) => img.decode());
     }
+  }
+});
+
+test("displays all four core technologies in the technology strip", async (t) => {
+  const { page } = await openRoute(t, "/");
+  const technologyList = page.getByRole("list", { name: "Główne technologie" });
+  const technologyItems = technologyList.getByRole("listitem");
+  assert.deepEqual(await technologyItems.allInnerTexts(), [
+    "React",
+    "TypeScript",
+    "Next.js",
+    "Tailwind CSS",
+  ]);
+});
+
+
+const skillExamples = [
+  ["skillsFrontend", ["React", "Tailwind CSS", "Next.js", "TypeScript"], "luma"],
+  ["skillsBackend", ["ASP.NET Core", "EF Core", "SQL Server", "REST API"], "tsm"],
+  ["skillsTesting", ["Vitest", "React Testing Library"], "luma"],
+  ["skillsTools", ["Docker", "VPS", "GitHub", "Git"], "luma"],
+];
+
+function skillsSection(page, texts) {
+  return page.locator("main section").filter({
+    has: page.getByRole("heading", { level: 2, name: texts.skillsTitle, exact: true }),
+  });
+}
+
+function skillCard(section, title) {
+  return section.getByRole("heading", { level: 3, name: title, exact: true }).locator("..");
+}
+
+test("each skill category lists its technologies", async (t) => {
+  const { page } = await openRoute(t, "/");
+  const texts = translations.pl;
+  const section = skillsSection(page, texts);
+  assert.equal(await section.getByRole("heading", { level: 3 }).count(), 4);
+  for (const [key, technologies] of skillExamples) {
+    const card = skillCard(section, texts[key + "Title"]);
+    const list = card.getByRole("list", { name: texts.technologiesLabel });
+    assert.deepEqual(await list.getByRole("listitem").allInnerTexts(), technologies);
+  }
+});
+
+test("each skill links to the matching project with an accessible name", async (t) => {
+  const { page } = await openRoute(t, "/");
+  const texts = translations.pl;
+  const section = skillsSection(page, texts);
+  for (const [key, , slug] of skillExamples) {
+    const card = skillCard(section, texts[key + "Title"]);
+    const project = slug === "tsm" ? "Support Ticket Manager" : "Luma Studio";
+    const link = card.getByRole("link", { name: texts.projectLink + " " + project, exact: true });
+    await link.waitFor();
+    assert.equal(await link.getAttribute("href"), "/projekty/" + slug + "/");
+  }
+});
+
+test("switching NL, EN and PL translates the strip and skill cards", async (t) => {
+  const { page } = await openRoute(t, "/");
+  for (const lang of ["nl", "en", "pl"]) {
+    const texts = translations[lang];
+    await page.locator('header button[lang="' + lang + '"]:visible').click();
+    await page.getByRole("list", { name: texts.technologyStripLabel, exact: true }).waitFor();
+    const section = skillsSection(page, texts);
+    for (const [key] of skillExamples) {
+      const card = skillCard(section, texts[key + "Title"]);
+      await card.getByText(texts[key + "Description"], { exact: true }).waitFor();
+      assert.equal(await card.getByRole("link").innerText(), texts.projectLink);
+    }
+  }
+});
+
+test("core technology names remain visible on mobile with reduced motion", async (t) => {
+  const { page } = await openRoute(t, "/", 320);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const strip = page.getByRole("list", { name: "Główne technologie" });
+  for (const name of ["React", "TypeScript", "Next.js", "Tailwind CSS"]) {
+    await strip.getByText(name, { exact: true }).waitFor();
   }
 });
