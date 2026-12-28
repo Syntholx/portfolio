@@ -13,6 +13,7 @@
   --spacing-section: clamp(48px, 6vw, 96px);
   --shadow-card: 0 12px 32px rgb(0 0 0 / 12%);
   --shadow-card-hover: 0 12px 40px rgb(0 0 0 / 20%);
+  --animate-technology-scroll: technology-scroll 20s linear infinite;
 }
 
 @theme inline {
@@ -26,6 +27,14 @@
   --color-on-accent: var(--on-accent);
   --color-success: var(--success);
   --color-error: var(--error);
+}
+@keyframes technology-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 :root {
