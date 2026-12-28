@@ -99,6 +99,8 @@ export type Translation = {
   skillsToolsTitle: string;
   skillsToolsDescription: string;
   technologyStripLabel: string;
+  pauseTechnologyStrip: string;
+  resumeTechnologyStrip: string;
   contactTitle: string;
   contactName: string;
   contactEmail: string;
@@ -316,6 +318,8 @@ export const translations: Record<Language, Translation> = {
     skillsToolsDescription:
       "Przy rozwoju Luma Studio korzystałem z Git i GitHub, a aplikację wdrażałem na serwerze VPS za pomocą Dockera.",
     technologyStripLabel: "Główne technologie",
+    pauseTechnologyStrip: "Wstrzymaj przewijanie technologii",
+    resumeTechnologyStrip: "Wznów przewijanie technologii",
   },
   nl: {
     projects: "Projecten",
@@ -506,6 +510,8 @@ export const translations: Record<Language, Translation> = {
     skillsToolsDescription:
       "Tijdens de ontwikkeling van Luma Studio gebruikte ik Git en GitHub en implementeerde ik de applicatie op een VPS met Docker.",
     technologyStripLabel: "Belangrijkste technologieën",
+    pauseTechnologyStrip: "Pauzeer het scrollen van de technologielijst",
+    resumeTechnologyStrip: "Hervat het scrollen van de technologielijst",
   },
   en: {
     projects: "Projects",
@@ -694,6 +700,8 @@ export const translations: Record<Language, Translation> = {
     skillsToolsDescription:
       "I used Git and GitHub throughout the development of Luma Studio and deployed the application to a VPS using Docker.",
     technologyStripLabel: "Core technologies",
+    pauseTechnologyStrip: "Pause scrolling the technology list",
+    resumeTechnologyStrip: "Resume scrolling the technology list",
     socialLinksLabel: "Social profiles",
   },
 };

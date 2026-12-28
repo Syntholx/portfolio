@@ -254,7 +254,13 @@ test("Hero text, links and Luma screenshots remain visible in both themes", asyn
       assert.ok(await img.isVisible());
     }
     const content = hero.locator("h1, h1 span, p, a");
-    assert.equal(await content.count(), 6);
+    assert.equal(await content.count(), 7);
+    await page.waitForFunction(() => {
+      const hero = document.querySelector("main h1").closest("section");
+      return [...hero.querySelectorAll("h1 span, p, a")].every((el) =>
+        el.checkVisibility({ opacityProperty: true }),
+      );
+    });
     for (const element of await content.all()) {
       assert.ok(await element.isVisible());
       assert.ok(
@@ -650,6 +656,46 @@ test("core technology names remain visible on mobile with reduced motion", async
     await strip.getByText(name, { exact: true }).waitFor();
   }
 });
+test("Technology strip pauses on hover and stays paused after a keyboard toggle", async (t) => {
+  const { page } = await openRoute(t, "/");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const pause = page.getByRole("button", { name: "Wstrzymaj przewijanie technologii" });
+  const resume = page.getByRole("button", { name: "Wznów przewijanie technologii" });
+  const strip = page.getByRole("list", { name: "Główne technologie" });
+  const state = () => strip.evaluate((list) => list.parentElement.getAnimations()[0]?.playState);
+  await pause.evaluate((button) => button.scrollIntoView({ block: "center", behavior: "instant" }));
+  const box = await strip.boundingBox();
+  await page.mouse.move(400, box.y + box.height / 2);
+  assert.equal(await state(), "paused");
+  await page.mouse.move(0, 0);
+  assert.equal(await state(), "running");
+  await pause.press("Space");
+  await resume.waitFor();
+  await page.mouse.move(400, box.y + box.height / 2);
+  await page.mouse.move(0, 0);
+  assert.equal(await state(), "paused");
+  await resume.click();
+  await pause.waitFor();
+  assert.equal(await state(), "running");
+});
+
+test("Reduced motion keeps mobile content readable without animation controls", async (t) => {
+  const { page } = await openRoute(t, "/", 320);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const strip = page.getByRole("list", { name: "Główne technologie" });
+  await strip.waitFor();
+  assert.equal(await page.getByRole("button", { name: /przewijanie technologii/ }).count(), 0);
+  assert.equal(await strip.evaluate((list) => list.parentElement.getAnimations().length), 0);
+  assert.equal(await strip.locator("li").evaluateAll((items) => items.every((item) => {
+    const rect = item.getBoundingClientRect();
+    return rect.left >= 0 && rect.right <= innerWidth && item.scrollWidth <= item.clientWidth;
+  })), true);
+  const content = page.locator("main h1 span, #projekty article");
+  assert.ok(await content.count() >= 4);
+  assert.ok(await content.evaluateAll((nodes) => nodes.every((node) => getComputedStyle(node).opacity === "1")));
+});
+
 test("About page links to projects and contact sections", async (t) => {
   const { page } = await openRoute(t, "/o-mnie");
   const projectsLink = page.getByRole("link", { name: "Zobacz projekty" });

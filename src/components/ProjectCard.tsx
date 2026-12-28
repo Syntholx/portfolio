@@ -2,6 +2,7 @@ import { type Language, translations } from "../i118n/translations";
 import { type Project } from "../data/projects";
 import { ButtonLink } from "./ButtonLink";
 import { TechnologyList } from "./TechnologyList";
+import { motion, useReducedMotion } from "motion/react";
 
 export type ProjectCardProps = {
   project: Project;
@@ -11,8 +12,31 @@ export type ProjectCardProps = {
 
 export function ProjectCard(props: ProjectCardProps) {
   const texts = translations[props.language];
+  const shouldReduceMotion = useReducedMotion() ?? false;
+  const projectCardAnimation = shouldReduceMotion
+    ? {}
+    : {
+        initial: {
+          opacity: 0,
+          y: 30,
+        },
+        whileInView: {
+          opacity: 1,
+          y: 0,
+        },
+        transition: {
+          duration: 0.6,
+        },
+        viewport: {
+          once: true,
+          amount: 0.2,
+        },
+      };
   return (
-    <article className="min-w-0 rounded-card shadow-card transition-shadow duration-300 hover:shadow-card-hover border border-border bg-surface p-5 grid grid-cols-1 group md:grid-cols-2 gap-8 items-center md:p-7">
+    <motion.article
+      className="min-w-0 rounded-card shadow-card transition-shadow duration-300 hover:shadow-card-hover border border-border bg-surface p-5 grid grid-cols-1 group md:grid-cols-2 gap-8 items-center md:p-7"
+      {...projectCardAnimation}
+    >
       <div
         className={`aspect-[4/3] overflow-hidden rounded-card border border-border ${
           props.reverse ? "md:order-last" : ""
@@ -73,6 +97,6 @@ export function ProjectCard(props: ProjectCardProps) {
           </p>
         )}
       </div>
-    </article>
+    </motion.article>
   );
 }
