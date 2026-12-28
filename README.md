@@ -111,3 +111,7 @@ aktualna galeria znajduje się w `public/images/tsm/`, a aplikacja na osobnej su
 
 - E-mail: contact@szymon-michalek.dev
 - GitHub: https://github.com/Syntholx
+
+## Formularz kontaktowy
+
+[Konfiguracja podglądu i przygotowanie wydania](contact-worker/README.md)

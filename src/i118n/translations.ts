@@ -1,6 +1,11 @@
 export type Language = "pl" | "nl" | "en";
 
-type Translation = {
+export type ContactTranslationKey = Extract<
+  keyof Translation,
+  `contact${string}`
+>;
+
+export type Translation = {
   heroRole: string;
   openToWork: string;
   contactMe: string;
@@ -95,6 +100,29 @@ type Translation = {
   skillsToolsDescription: string;
   technologyStripLabel: string;
   contactTitle: string;
+  contactName: string;
+  contactEmail: string;
+  contactCompany: string;
+  contactTopic: string;
+  contactTopicPlaceholder: string;
+  contactJobOffer: string;
+  contactCollaboration: string;
+  contactFeedback: string;
+  contactOther: string;
+  contactMessage: string;
+  contactSend: string;
+  contactSending: string;
+  contactSuccess: string;
+  contactSendError: string;
+  contactNameTooShort: string;
+  contactNameTooLong: string;
+  contactEmailRequired: string;
+  contactEmailTooLong: string;
+  contactEmailInvalid: string;
+  contactCompanyTooLong: string;
+  contactTopicRequired: string;
+  contactMessageTooShort: string;
+  contactMessageTooLong: string;
   socialLinksLabel: string;
 };
 
@@ -120,6 +148,30 @@ export const translations: Record<Language, Translation> = {
     contactDescription:
       "Szukasz frontend developera do swojego zespołu? Masz pomysł na projekt lub pytanie dotyczące mojej pracy? Chętnie porozmawiam.",
     contactTitle: "Porozmawiajmy o współpracy",
+    contactName: "Imię i nazwisko",
+    contactEmail: "E-mail",
+    contactCompany: "Firma (opcjonalnie)",
+    contactTopic: "Temat",
+    contactTopicPlaceholder: "Wybierz temat",
+    contactJobOffer: "Oferta pracy",
+    contactCollaboration: "Współpraca",
+    contactFeedback: "Opinia o portfolio",
+    contactOther: "Inne",
+    contactMessage: "Wiadomość",
+    contactSend: "Wyślij wiadomość",
+    contactSending: "Wysyłanie…",
+    contactSuccess: "Dziękuję za wiadomość!",
+    contactSendError:
+      "Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz do mnie e-mail.",
+    contactNameTooShort: "Wpisz co najmniej 2 znaki.",
+    contactNameTooLong: "Wpisz maksymalnie 100 znaków.",
+    contactEmailRequired: "Podaj adres e-mail.",
+    contactEmailTooLong: "Adres e-mail może mieć do 254 znaków.",
+    contactEmailInvalid: "Podaj poprawny adres e-mail.",
+    contactCompanyTooLong: "Nazwa firmy może mieć do 100 znaków.",
+    contactTopicRequired: "Wybierz temat wiadomości.",
+    contactMessageTooShort: "Wiadomość musi mieć co najmniej 10 znaków.",
+    contactMessageTooLong: "Wiadomość może mieć do 1000 znaków.",
     emailLink: "Napisz do mnie",
     copyEmail: "Kopiuj adres",
     emailCopied: "Adres e-mail został skopiowany.",
@@ -284,6 +336,30 @@ export const translations: Record<Language, Translation> = {
     lightTheme: "Licht thema inschakelen",
     viewProjects: "Bekijk projecten",
     contactTitle: "Laten we samenwerken",
+    contactName: "Volledige naam",
+    contactEmail: "E-mailadres",
+    contactCompany: "Bedrijf (optioneel)",
+    contactTopic: "Onderwerp",
+    contactTopicPlaceholder: "Kies een onderwerp",
+    contactJobOffer: "Vacature",
+    contactCollaboration: "Samenwerking",
+    contactFeedback: "Feedback op mijn portfolio",
+    contactOther: "Anders",
+    contactMessage: "Bericht",
+    contactSend: "Bericht versturen",
+    contactSending: "Versturen…",
+    contactSuccess: "Bedankt voor je bericht!",
+    contactSendError:
+      "Verzenden is mislukt. Probeer het opnieuw of stuur me een e-mail.",
+    contactNameTooShort: "Vul minimaal 2 tekens in.",
+    contactNameTooLong: "Vul maximaal 100 tekens in.",
+    contactEmailRequired: "Vul je e-mailadres in.",
+    contactEmailTooLong: "Het e-mailadres mag maximaal 254 tekens bevatten.",
+    contactEmailInvalid: "Vul een geldig e-mailadres in.",
+    contactCompanyTooLong: "De bedrijfsnaam mag maximaal 100 tekens bevatten.",
+    contactTopicRequired: "Kies een onderwerp voor je bericht.",
+    contactMessageTooShort: "Je bericht moet minimaal 10 tekens bevatten.",
+    contactMessageTooLong: "Je bericht mag maximaal 1000 tekens bevatten.",
     contactDescription:
       "Zoek je een frontend developer voor je team? Heb je een project in gedachten of een vraag over mijn werk? Ik hoor graag van je.",
     emailLink: "Stuur me een e-mail",
@@ -451,6 +527,31 @@ export const translations: Record<Language, Translation> = {
     contactDescription:
       "Looking for a frontend developer to join your team? Have a project in mind or a question about my work? I'd love to hear from you.",
     contactTitle: "Let's work together",
+    contactName: "Full name",
+    contactEmail: "Email",
+    contactCompany: "Company (optional)",
+    contactTopic: "Topic",
+    contactTopicPlaceholder: "Select a topic",
+    contactJobOffer: "Job offer",
+    contactCollaboration: "Collaboration",
+    contactFeedback: "Portfolio feedback",
+    contactOther: "Other",
+    contactMessage: "Message",
+    contactSend: "Send message",
+    contactSending: "Sending…",
+    contactSuccess: "Thank you for your message!",
+    contactSendError:
+      "Your message could not be sent. Please try again or email me.",
+    contactNameTooShort: "Enter at least 2 characters.",
+    contactNameTooLong: "Enter no more than 100 characters.",
+    contactEmailRequired: "Enter your email address.",
+    contactEmailTooLong: "Use an email address of up to 254 characters.",
+    contactEmailInvalid: "Enter a valid email address.",
+    contactCompanyTooLong:
+      "Use no more than 100 characters for the company name.",
+    contactTopicRequired: "Select a topic for your message.",
+    contactMessageTooShort: "Enter a message of at least 10 characters.",
+    contactMessageTooLong: "Keep your message to 1000 characters or fewer.",
     emailLink: "Email me",
     copyEmail: "Copy email address",
     emailCopied: "Email address copied.",
