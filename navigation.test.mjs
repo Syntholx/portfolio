@@ -963,3 +963,13 @@ test("Pending contact request locks all controls and ignores a second submit", a
   assert.equal(requests.length, 1);
   assert.equal(await submit.isEnabled(), true);
 });
+
+test("Footer uses the current year on page load", async (t) => {
+  const { page } = await openRoute(t, "/");
+  const footer = page.getByRole("contentinfo");
+  for (const year of [2026, 2027]) {
+    await page.clock.setFixedTime(new Date(year, 0, 2, 12));
+    await page.reload();
+    await footer.getByText(new RegExp(String(year))).waitFor();
+  }
+});
