@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS contact_limits (
+  bucket TEXT PRIMARY KEY,
+  window INTEGER NOT NULL,
+  hits INTEGER NOT NULL
+);

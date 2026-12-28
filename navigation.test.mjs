@@ -658,9 +658,10 @@ test("About page links to projects and contact sections", async (t) => {
   assert.equal(await contactLink.getAttribute("href"), "/#kontakt");
 });
 
-
 for (const denied of [false, true]) {
-  const outcome = denied ? "reports clipboard errors" : "confirms the copied address";
+  const outcome = denied
+    ? "reports clipboard errors"
+    : "confirms the copied address";
   test("Contact " + outcome, async (t) => {
     const { page } = await openRoute(t, "/");
     const contact = page.locator("#kontakt");
@@ -678,9 +679,16 @@ for (const denied of [false, true]) {
         },
       });
     }, denied);
-    await contact.getByRole("button", { name: translations.pl.copyEmail }).click();
-    const message = denied ? translations.pl.emailCopyError : translations.pl.emailCopied;
-    await contact.getByRole("status").getByText(message, { exact: true }).waitFor();
+    await contact
+      .getByRole("button", { name: translations.pl.copyEmail })
+      .click();
+    const message = denied
+      ? translations.pl.emailCopyError
+      : translations.pl.emailCopied;
+    await contact
+      .getByRole("status")
+      .getByText(message, { exact: true })
+      .waitFor();
     assert.equal(await page.evaluate(() => window.attemptedCopy), email);
   });
 }
@@ -688,7 +696,10 @@ for (const denied of [false, true]) {
 test("Footer lists only GitHub and LinkedIn", async (t) => {
   const { page } = await openRoute(t, "/o-mnie");
   const footer = page.getByRole("contentinfo");
-  assert.deepEqual(await footer.getByRole("link").allInnerTexts(), ["GitHub", "LinkedIn"]);
+  assert.deepEqual(await footer.getByRole("link").allInnerTexts(), [
+    "GitHub",
+    "LinkedIn",
+  ]);
   for (const [name, url] of [
     ["GitHub", "https://github.com/Syntholx"],
     ["LinkedIn", "https://www.linkedin.com/in/szymon-micha%C5%82ek-19aa50213/"],
@@ -699,37 +710,210 @@ test("Footer lists only GitHub and LinkedIn", async (t) => {
   }
 });
 
-for (const [section, route] of [["About", "/o-mnie"], ["Contact", "/"]]) {
-  test(section + " translates content and downloads the correct CV in NL, EN and PL", async (t) => {
-    const { page } = await openRoute(t, route);
-    const about = section === "About";
-    const content = page.locator(about ? "main" : "#kontakt");
-    for (const lang of ["nl", "en", "pl"]) {
-      await page.locator('header button[lang="' + lang + '"]:visible').click();
-      const texts = translations[lang];
-      const headings = about
-        ? [texts.aboutTitle, texts.journeyTitle, texts.workTitle]
-        : [texts.contactTitle];
-      for (const name of headings) {
-        await content.getByRole("heading", { name, exact: true }).waitFor();
+for (const [section, route] of [
+  ["About", "/o-mnie"],
+  ["Contact", "/"],
+]) {
+  test(
+    section +
+      " translates content and downloads the correct CV in NL, EN and PL",
+    async (t) => {
+      const { page } = await openRoute(t, route);
+      const about = section === "About";
+      const content = page.locator(about ? "main" : "#kontakt");
+      for (const lang of ["nl", "en", "pl"]) {
+        await page
+          .locator('header button[lang="' + lang + '"]:visible')
+          .click();
+        const texts = translations[lang];
+        const headings = about
+          ? [texts.aboutTitle, texts.journeyTitle, texts.workTitle]
+          : [texts.contactTitle];
+        for (const name of headings) {
+          await content.getByRole("heading", { name, exact: true }).waitFor();
+        }
+        const paragraphs = about
+          ? [texts.aboutIntro, texts.journeyDescription, texts.workDescription]
+          : [texts.contactDescription];
+        for (const text of paragraphs) {
+          await content.getByText(text, { exact: true }).waitFor();
+        }
+        const cv = lang === "nl" ? "nl" : "en";
+        const list = content.getByRole("list", {
+          name: texts.socialLinksLabel,
+        });
+        const link = list.getByRole("link", {
+          name: "CV (" + cv.toUpperCase() + ")",
+          exact: true,
+        });
+        const filename = "cv-" + cv + ".pdf";
+        assert.equal(await link.getAttribute("href"), "/documents/" + filename);
+        const [download] = await Promise.all([
+          page.waitForEvent("download"),
+          link.click(),
+        ]);
+        assert.equal(download.suggestedFilename(), filename);
+        const stream = await download.createReadStream();
+        const chunks = [];
+        for await (const chunk of stream) chunks.push(chunk);
+        assert.equal(Buffer.concat(chunks).subarray(0, 5).toString(), "%PDF-");
       }
-      const paragraphs = about
-        ? [texts.aboutIntro, texts.journeyDescription, texts.workDescription]
-        : [texts.contactDescription];
-      for (const text of paragraphs) {
-        await content.getByText(text, { exact: true }).waitFor();
-      }
-      const cv = lang === "nl" ? "nl" : "en";
-      const list = content.getByRole("list", { name: texts.socialLinksLabel });
-      const link = list.getByRole("link", { name: "CV (" + cv.toUpperCase() + ")", exact: true });
-      const filename = "cv-" + cv + ".pdf";
-      assert.equal(await link.getAttribute("href"), "/documents/" + filename);
-      const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
-      assert.equal(download.suggestedFilename(), filename);
-      const stream = await download.createReadStream();
-      const chunks = [];
-      for await (const chunk of stream) chunks.push(chunk);
-      assert.equal(Buffer.concat(chunks).subarray(0, 5).toString(), "%PDF-");
-    }
-  });
+    },
+  );
 }
+
+const contactExample = {
+  name: "Jan Kowalski",
+  email: "jan@example.test",
+  company: "Example",
+  topic: "feedback",
+  message: "Portfolio feedback",
+};
+
+async function openContactForm(t, respond) {
+  const { page } = await openRoute(t, "/");
+  const requests = [];
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: "window.turnstile = {render(node, options) {options.callback('test-token'); return 'id'}, remove() {}}",
+    }),
+  );
+  await page.route("**/api/contact", (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { sitekey: "mock" } });
+    requests.push(route.request());
+    return respond ? respond(route, requests.length) : route.abort();
+  });
+  const form = page.locator("#kontakt form");
+  const submit = form.getByRole("button", { name: translations.pl.contactSend });
+  return { page, form, submit, requests };
+}
+
+async function fillContactForm(form, values = contactExample) {
+  for (const [field, value] of Object.entries(values)) {
+    const control = form.locator('[name="' + field + '"]');
+    if (field === "topic") await control.selectOption(value);
+    else await control.fill(value);
+  }
+}
+
+async function checkContactErrors(form, texts, corrected = []) {
+  const expected = {
+    name: texts.contactNameTooShort,
+    email: texts.contactEmailRequired,
+    topic: texts.contactTopicRequired,
+    message: texts.contactMessageTooShort,
+  };
+  for (const field of Object.keys(contactExample)) {
+    const control = form.locator('[name="' + field + '"]');
+    const message = corrected.includes(field) ? undefined : expected[field];
+    assert.equal(await control.getAttribute("aria-invalid"), String(!!message), field);
+    const description = await control.getAttribute("aria-describedby");
+    if (message) {
+      assert.ok(description, field);
+      const alert = form.locator('[id="' + description + '"]');
+      assert.equal(await alert.getAttribute("role"), "alert");
+      assert.equal(await alert.innerText(), message, field);
+    } else {
+      assert.equal(description, null, field);
+    }
+  }
+}
+
+test("Empty contact form displays validation errors", async (t) => {
+  const { form, requests } = await openContactForm(t);
+  await form.getByRole("button", { name: translations.pl.contactSend }).click();
+  assert.equal(await form.getByRole("alert").count(), 4);
+  await checkContactErrors(form, translations.pl);
+  assert.equal(requests.length, 0);
+});
+
+test("Editing the name clears only its error", async (t) => {
+  const { form, submit } = await openContactForm(t);
+  await submit.click();
+  await form.locator("#name").fill("Jan");
+  await checkContactErrors(form, translations.pl, ["name"]);
+  assert.equal(await form.getByRole("alert").count(), 3);
+});
+
+test("Visible contact errors change language without resubmitting", async (t) => {
+  const { page, form, submit, requests } = await openContactForm(t);
+  await submit.click();
+  for (const lang of ["nl", "en", "pl"]) {
+    await page.locator('header button[lang="' + lang + '"]:visible').click();
+    await checkContactErrors(form, translations[lang]);
+  }
+  assert.equal(requests.length, 0);
+});
+
+test("Whitespace-only name and message block the request", async (t) => {
+  const { form, submit, requests } = await openContactForm(t);
+  await fillContactForm(form, { ...contactExample, name: "   ", message: " ".repeat(12) });
+  await submit.click();
+  await checkContactErrors(form, translations.pl, ["email", "topic"]);
+  assert.equal(requests.length, 0);
+});
+
+test("Contact posts trimmed JSON and resets every field on success", async (t) => {
+  const { form, submit, requests } = await openContactForm(t, (route) =>
+    route.fulfill({ status: 204 }),
+  );
+  await fillContactForm(form, {
+    ...contactExample,
+    name: "  Jan Kowalski  ",
+    company: " Example ",
+    message: " Portfolio feedback  ",
+  });
+  await submit.click();
+  await form.getByRole("status").waitFor();
+  assert.equal(await form.getByRole("status").innerText(), translations.pl.contactSuccess);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].method(), "POST");
+  assert.equal(requests[0].headers()["content-type"], "application/json");
+  assert.deepEqual(requests[0].postDataJSON(), { ...contactExample, token: "test-token" });
+  for (const field of Object.keys(contactExample)) {
+    assert.equal(await form.locator("#" + field).inputValue(), "");
+  }
+  await form.locator("#name").fill("Jan");
+  assert.equal(await form.getByRole("status").count(), 0);
+});
+
+test("HTTP 500 preserves the message and allows a successful retry", async (t) => {
+  const { form, submit, requests } = await openContactForm(t, (route, attempt) =>
+    route.fulfill({ status: attempt === 1 ? 500 : 204 }),
+  );
+  await fillContactForm(form);
+  await submit.click();
+  const alert = form.getByRole("alert");
+  await alert.waitFor();
+  assert.equal(await alert.innerText(), translations.pl.contactSendError);
+  for (const [field, value] of Object.entries(contactExample)) {
+    assert.equal(await form.locator("#" + field).inputValue(), value);
+  }
+  await submit.click();
+  await form.getByRole("status").waitFor();
+  assert.equal(requests.length, 2);
+  assert.equal(await alert.count(), 0);
+});
+
+test("Pending contact request locks all controls and ignores a second submit", async (t) => {
+  const pending = Promise.withResolvers();
+  const { page, form, submit, requests } = await openContactForm(t, async (route) => {
+    await pending.promise;
+    await route.fulfill({ status: 204 });
+  });
+  await fillContactForm(form);
+  const started = page.waitForRequest(req => req.method() === "POST" && req.url().endsWith("/api/contact"));
+  await submit.click();
+  await started;
+  try {
+    await form.getByRole("button", { name: translations.pl.contactSending }).waitFor();
+    assert.equal(await form.locator("input:disabled,textarea:disabled,select:disabled,button:disabled").count(), 6);
+    await form.evaluate((element) => element.requestSubmit());
+  } finally {
+    pending.resolve();
+  }
+  await form.getByRole("status").waitFor();
+  assert.equal(requests.length, 1);
+  assert.equal(await submit.isEnabled(), true);
+});
