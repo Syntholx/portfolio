@@ -1,12 +1,13 @@
 {
   "name": "portfolio",
-  "version": "1.0.0",
-  "description": "Portfolio Szymona Michałka w React i TypeScript: prezentacja Support Ticket Managera, języki PL/NL/EN oraz jasny i ciemny motyw.",
+  "version": "2.0.0",
+  "description": "Portfolio Szymona Michałka w React i TypeScript: Luma Studio i Support Ticket Manager, języki PL/NL/EN oraz jasny i ciemny motyw.",
   "scripts": {
-    "test": "npm run build && node --test portfolio.test.mjs",
+    "test": "npm run build && node --test portfolio.test.mjs contact-worker/index.test.mjs",
     "dev": "vite --port 5501 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --port 5501 --strictPort"
+    "preview": "vite preview --port 5501 --strictPort",
+    "test:nav": "npm run build && node --test navigation.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -21,16 +22,22 @@
   },
   "homepage": "https://github.com/Syntholx/portfolio#readme",
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
     "react-router": "^8.5.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "wrangler": "^4.177.0"
   }
 }

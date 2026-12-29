@@ -3,10 +3,13 @@ import { Footer } from "./components/Footer";
 import { HomePage } from "./pages/HomePage";
 import { Routes, Route, useLocation } from "react-router";
 import { TsmProjectPage } from "./pages/TsmProjectPage";
+import { LumaProjectPage } from "./pages/LumaProjectPage";
 import { AboutPage } from "./pages/AboutPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { useEffect, useState } from "react";
 import { type Language, translations } from "./i118n/translations";
+import { getProjects } from "./data/projects";
+
 export function App() {
   const location = useLocation();
   const [language, setLanguage] = useState<Language>(() => {
@@ -32,28 +35,63 @@ export function App() {
     const path = location.pathname.replace(/\/$/, "") || "/";
     const isHome = path === "/";
     const isAbout = path === "/o-mnie";
-    const isProject = path === "/projekty/tsm";
+    const project = getProjects(language).find(
+      (item) => item.detailsUrl?.replace(/\/$/, "") === path,
+    );
     const title = isHome
-      ? "React & TypeScript"
-      : isAbout ? texts.about : isProject ? "Support Ticket Manager" : texts.notFoundTitle;
-    document.title = `${title} — Szymon Michałek`;
+      ? "Frontend Developer | React, TypeScript & Next.js"
+      : isAbout
+        ? texts.about
+        : (project?.name ?? texts.notFoundTitle);
+    document.title = isHome
+      ? `Szymon Michałek — ${title}`
+      : `${title} — Szymon Michałek`;
     const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute("content", isHome ? texts.homeMeta : isAbout
-      ? texts.aboutMeta : isProject ? texts.projectMeta : texts.notFoundDescription);
+    description?.setAttribute(
+      "content",
+      isHome
+        ? texts.homeMeta
+        : isAbout
+          ? texts.aboutMeta
+          : project?.id === "support-ticket-manager"
+            ? texts.projectMeta
+            : (project?.description ?? texts.notFoundDescription),
+    );
   }, [language, location.pathname]);
+  useEffect(() => {
+    if (!location.hash) return;
+
+    const frameId = requestAnimationFrame(() => {
+      const element = document.getElementById(location.hash.slice(1));
+      element?.scrollIntoView();
+      element?.focus({
+        preventScroll: true,
+      });
+    });
+    return () => {
+      cancelAnimationFrame(frameId);
+    };
+  }, [location.hash]);
   return (
     <div className="flex flex-col min-h-screen">
       <Header language={language} onLanguageChange={setLanguage} />
 
-      <main className="grow py-12 px-5 md:px-8 w-full max-w-[1120px] mx-auto">
+      <main className="grow px-5 md:px-8 w-full max-w-site mx-auto overflow-x-clip">
         <Routes>
           <Route path="/" element={<HomePage language={language} />} />
-          <Route path="/projekty/tsm/" element={<TsmProjectPage language={language} />} />
+          <Route
+            path="/projekty/tsm/"
+            element={<TsmProjectPage language={language} />}
+          />
           <Route path="/o-mnie" element={<AboutPage language={language} />} />
+          <Route
+            path="/projekty/luma/"
+            element={<LumaProjectPage language={language} />}
+          />
           <Route path="*" element={<NotFoundPage language={language} />} />
         </Routes>
       </main>
-      <Footer />
+      <Footer language={language} />
     </div>
   );
 }
