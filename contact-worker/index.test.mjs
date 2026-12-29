@@ -91,3 +91,16 @@ test("Delivery failure does not expose exception details", async t => {
   assert.equal(res.status, 502);
   assert.equal(await res.text(), "");
 });
+
+test("Production only accepts the configured hostname and fails closed without a host", async (t) => {
+  const { env } = setup(t);
+  env.PRODUCTION_HOST = "example.org";
+  const get = host => handle(new Request("https://" + host + "/api/contact"), env);
+  assert.equal((await get("example.org")).status, 200);
+  for (const host of [hostname, "shop.example.org", "example.org.invalid"]) {
+    assert.equal((await get(host)).status, 403);
+  }
+  delete env.PRODUCTION_HOST;
+  delete env.PREVIEW_DOMAIN;
+  assert.equal((await get("example.org")).status, 403);
+});

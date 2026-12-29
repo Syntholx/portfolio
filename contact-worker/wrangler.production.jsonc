@@ -1,0 +1,25 @@
+{
+  "name": "portfolio-contact-production",
+  "main": "index.mjs",
+  "compatibility_date": "2026-08-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": [
+        "portfolio@send.szymon-michalek.dev"
+      ]
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "LIMITS",
+      "database_name": "portfolio-contact-production",
+      "database_id": "c4e1ff63-768e-4601-964b-db67c6b6319c"
+    }
+  ],
+  "vars": {
+    "PRODUCTION_HOST": "szymon-michalek.dev"
+  }
+}
