@@ -34,6 +34,10 @@ npx wrangler pages deploy dist --project-name szymon-michalek --branch feat/24-c
 
 Przy ręcznym sprawdzaniu używaj danych testowych. Pusty obiekt JSON wysłany z podglądu powinien zwrócić 400, a poprawne dane z błędnym tokenem 403. Rzeczywista wysyłka wymaga przejścia Turnstile w przeglądarce.
 
-## Przed wydaniem v2.0.0
+## Produkcja
 
-Obecna kontrola hosta dopuszcza wyłącznie subdomeny podglądu. Przygotuj osobną konfigurację produkcyjną, dokładną listę dozwolonych hostów, widget, bazę D1, sekrety i powiązanie CONTACT. Sprawdź działanie formularza przed publikacją. Samo scalenie zmian do main nie skonfiguruje usługi.
+Konfiguracja `wrangler.production.jsonc` ogranicza formularz do szymon-michalek.dev. Produkcja ma osobną bazę D1, widget i prywatną usługę portfolio-contact-production. W Pages ustaw powiązanie CONTACT osobno dla Production i Preview. Nie zmieniaj MX głównej domeny.
+
+Przy aktualizacji kodu produkcyjnego Workera uruchom z katalogu repo `npx wrangler deploy --config contact-worker/wrangler.production.jsonc`. Przy pierwszej konfiguracji zastosuj schema.sql w bazie produkcyjnej i ustaw SITE_KEY, TURNSTILE_SECRET oraz INBOX przy użyciu tej samej konfiguracji produkcyjnej. Zachowaj wartości poza Git.
+
+Po wdrożeniu sprawdź GET i odrzucanie niepoprawnego POST na /api/contact. Prawdziwą dostawę i Reply-To potwierdź oddzielnie. W razie problemów przywróć poprzednie wdrożenie Production w Pages. Worker jest wdrażany niezależnie.

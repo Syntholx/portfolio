@@ -1,27 +1,22 @@
-# Portfolio Szymona Michałka
+# [Portfolio Szymona Michałka](https://szymon-michalek.dev/) · v2.0.0
 
-Portfolio w React i TypeScript prezentujące naukę frontendu oraz projekt
-Support Ticket Manager oraz Luma Studio. Strona ma wersje PL, NL i EN, jasny i ciemny motyw
-oraz responsywny układ. Wybór języka i motywu jest zapisywany w localStorage.
-Przy pierwszym wejściu strona korzysta z języka przeglądarki i motywu systemowego;
-dla języków innych niż PL/NL/EN wybierany jest polski.
+Portfolio prezentuje Luma Studio i Support Ticket Manager. Każdy projekt ma własną stronę z opisem rozwiązań, odnośnikami do kodu i działającego demo. [Historia zmian](CHANGELOG.md)
+
+Strona obsługuje PL, NL i EN. Przy pierwszej wizycie wykorzystuje język przeglądarki i motyw systemowy. Dla pozostałych języków wybiera polski. Wybór użytkownika zapisuje w localStorage.
 
 ## Technologie i struktura
 
-React, TypeScript, React Router, Vite i Tailwind CSS.
+React, TypeScript, React Router, Vite, Tailwind CSS i Motion.
 
-- `src/pages/` — strona główna, opis autora, prezentacja TSM i widok nieznanej trasy.
-- `src/components/` — wspólny nagłówek, stopka, karta projektu i przełącznik motywu.
-- `src/components/ProjectCard.tsx` ? wsp?lna karta Lumy i TSM.
-- `src/data/projects.ts` ? dane projekt?w i odno?niki do demo oraz kodu.
-  Karta Lumy opisuje symulowany zakup, wk?ad autora i pomoc AI.
-- `src/i118n/translations.ts` — treści w trzech językach.
-- `src/styles.css` — Tailwind i zmienne kolorów obu motywów.
-- `public/images/tsm/` — trzy zrzuty aplikacji na fikcyjnych danych.
-- `public/_redirects` — przekierowania dawnych adresów TSM.
+- `src/pages/` — strona główna, opis autora, strony obu projektów i widok nieznanej trasy.
+- `src/components/` — nawigacja, karty projektów, pasek technologii z pauzą i formularz.
+- `src/data/projects.ts` — dane projektów, odnośniki do demo i kodu.
+- `src/i118n/translations.ts` — treści i opisy stron w trzech językach.
+- `public/` — CV w EN i NL, zrzuty, favicon, obraz Open Graph oraz przekierowania.
+- `functions/api/contact.js` i `contact-worker/` — obsługa wiadomości na Cloudflare.
 
-Trasy aplikacji: `/`, `/o-mnie` i `/projekty/tsm/`. Nagłówek i stopka są wspólne.
-Pozostałe adresy obsługuje komponent z informacją o nieznalezionej stronie.
+Trasy obejmują `/`, `/o-mnie`, `/projekty/luma/` i `/projekty/tsm/`.
+Podglądy linków korzystają ze wspólnej angielskiej karty portfolio. React aktualizuje tytuł, opis i język po zmianie trasy lub języka.
 
 ## Uruchomienie lokalne
 
@@ -33,7 +28,7 @@ npm run dev
 ```
 
 Adres developerski: `http://localhost:5501`. Nie otwieraj `index.html` bezpośrednio.
-Samo portfolio nie wymaga API, bazy danych ani sekretów.
+Lokalny Vite wyświetla stronę bez sekretów. Wysyłka formularza wymaga konfiguracji Cloudflare.
 
 Podgląd gotowej wersji:
 
@@ -67,18 +62,10 @@ nie jest deklaracją samodzielnego wykonania całego systemu.
 
 ```sh
 npm test
+node --test navigation.test.mjs
 ```
 
-Polecenie uruchamia kontrolę TypeScript, build oraz siedem testów kontrolnych
-w `portfolio.test.mjs`. Testy sprawdzają kompletność i niepuste treści tłumaczeń,
-powiązanie zdjęć z podpisami i plikami, deklaracje tras, przekierowania,
-zasoby w buildzie, odnośniki do publicznego demo oraz brak usuniętej makiety.
-Są to kontrole źródeł, danych i plików wynikowych, nie testy interakcji w przeglądarce.
-
-Ręcznie sprawdź przełączanie PL/NL/EN, motyw i zachowanie wyborów po odświeżeniu,
-nawigację klawiaturą, układ przy szerokości 375 px, otwieranie zdjęć oraz F5
-na podstronach. Po wdrożeniu sprawdź też dawne adresy i bezpośrednie wejście
-na `/projekty/tsm/` oraz `/o-mnie`.
+Pierwsze polecenie sprawdza typy, buduje stronę i uruchamia testy plików oraz Workera. Drugie korzysta z lokalnego Chrome przez Playwright i sprawdza zbudowaną stronę, w tym nawigację, formularz, metadane i ograniczenie ruchu. Wysyłka maili jest symulowana.
 
 ## Publikacja na Cloudflare Pages
 

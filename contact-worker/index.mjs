@@ -38,7 +38,10 @@ async function withinLimit(db, ip, salt) {
 
 export async function handle(request, env, verify = fetch) {
   const url = new URL(request.url);
-  if (!url.hostname.endsWith("." + env.PREVIEW_DOMAIN)) return response(403);
+  const allowed = env.PRODUCTION_HOST
+    ? url.hostname === env.PRODUCTION_HOST
+    : env.PREVIEW_DOMAIN && url.hostname.endsWith("." + env.PREVIEW_DOMAIN);
+  if (!allowed) return response(403);
   if (!env.SITE_KEY || !env.TURNSTILE_SECRET || !env.INBOX || !env.EMAIL || !env.LIMITS) return response(503);
   if (request.method === "GET") {
     return Response.json({ sitekey: env.SITE_KEY }, { headers: { "Cache-Control": "no-store" } });
