@@ -252,7 +252,7 @@ export const translations: Record<Language, Translation> = {
     limitations:
       "Demo korzysta ze wspólnych kont i fikcyjnych danych przywracanych codziennie. Nie wpisuj danych osobowych ani poufnych informacji. Rejestracja, odzyskiwanie hasła i wysyłka e-maili są w demo wyłączone; pełna wersja lokalna zachowuje te funkcje. Wyszukiwanie i sortowanie dotyczą pobranej strony zgłoszeń, nie całej bazy.",
     homeMeta:
-      "Portfolio Szymona Michałka — aplikacje w React i TypeScript, integracja API i testy.",
+      "Frontend Developer z Oss w Holandii. Tworzę responsywne aplikacje internetowe w React, TypeScript i Next.js. Poznaj moje projekty i umiejętności.",
     aboutMeta:
       "Poznaj Szymona Michałka: rozwój frontendowy, React, TypeScript i sposób pracy nad aplikacjami.",
     projectMeta:
@@ -444,7 +444,7 @@ export const translations: Record<Language, Translation> = {
     limitations:
       "De demo gebruikt gedeelde accounts en fictieve gegevens die dagelijks worden hersteld. Voer geen persoonsgegevens of vertrouwelijke informatie in. Registratie, wachtwoordherstel en e-mailverzending zijn in de demo uitgeschakeld; de volledige lokale versie behoudt deze functies. Zoeken en sorteren werken alleen op de opgehaalde pagina met tickets, niet op de volledige database.",
     homeMeta:
-      "Portfolio van Szymon Michałek — applicaties met React en TypeScript, API-integratie en tests.",
+      "Frontend Developer uit Oss, Nederland. Ik bouw responsieve webapplicaties met React, TypeScript en Next.js. Bekijk mijn projecten en vaardigheden.",
     aboutMeta:
       "Maak kennis met Szymon Michałek: frontendontwikkeling, React, TypeScript en zijn werkwijze.",
     projectMeta:
@@ -636,7 +636,7 @@ export const translations: Record<Language, Translation> = {
     limitations:
       "The demo uses shared accounts and fictional data restored daily. Do not enter personal or confidential information. Registration, password recovery and email delivery are disabled in the demo; the full local version retains these features. Search and sorting apply to the fetched page of tickets, not the entire database.",
     homeMeta:
-      "Szymon Michałek portfolio — React and TypeScript applications, API integration and testing.",
+      "Frontend Developer based in Oss, Netherlands. I build responsive web applications with React, TypeScript and Next.js. Explore my projects and skills.",
     aboutMeta:
       "Meet Szymon Michałek: frontend development, React, TypeScript and his approach to building applications.",
     projectMeta:
