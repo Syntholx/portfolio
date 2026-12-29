@@ -973,3 +973,55 @@ test("Footer uses the current year on page load", async (t) => {
     await footer.getByText(new RegExp(String(year))).waitFor();
   }
 });
+
+const homeTitle = "Szymon Michałek — Frontend Developer | React, TypeScript & Next.js";
+
+test("Initial HTML provides English Open Graph and Twitter cards without JavaScript", async (t) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  t.after(() => page.close());
+  page.setDefaultTimeout(4000);
+  await page.goto(server.resolvedUrls.local[0] + "projekty/luma/");
+  const meta = (key) => page.locator(
+    key.startsWith("og:") ? 'head meta[property="' + key + '"]' : 'head meta[name="' + key + '"]',
+  ).getAttribute("content");
+  assert.equal(await page.title(), homeTitle);
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.equal(await meta("description"), translations.en.homeMeta);
+  assert.equal(await meta("twitter:card"), "summary_large_image");
+  assert.equal(await meta("og:type"), "website");
+  assert.equal(await meta("og:url"), "https://szymon-michalek.dev/");
+  for (const prefix of ["og:", "twitter:"]) {
+    assert.equal(await meta(prefix + "title"), homeTitle);
+    assert.equal(await meta(prefix + "description"), translations.en.homeMeta);
+    assert.equal(await meta(prefix + "image"), "https://szymon-michalek.dev/images/og-preview.png");
+    assert.match(await meta(prefix + "image:alt"), /Szymon Michałek/);
+  }
+  const icon = await page.locator('link[rel="icon"]').getAttribute("href");
+  assert.equal(icon, "/favicon.svg");
+  const svg = await page.request.get(new URL(icon, page.url()).href);
+  assert.match(svg.headers()["content-type"], /image\/svg\+xml/);
+  const image = new URL(await meta("og:image"));
+  const png = await page.request.get(new URL(image.pathname, page.url()).href);
+  assert.match(png.headers()["content-type"], /image\/png/);
+  const data = await png.body();
+  assert.deepEqual([data.readUInt32BE(16), data.readUInt32BE(20)], [1200, 630]);
+});
+
+for (const [path, title, description] of [
+  ["/", () => homeTitle, "homeMeta"],
+  ["/o-mnie", (texts) => texts.about + " — Szymon Michałek", "aboutMeta"],
+  ["/projekty/luma/", () => "Luma Studio — Szymon Michałek", "lumaDescription"],
+  ["/projekty/tsm/", () => "Support Ticket Manager — Szymon Michałek", "projectMeta"],
+  ["/missing-page", (texts) => texts.notFoundTitle + " — Szymon Michałek", "notFoundDescription"],
+]) {
+  test("Localized metadata after direct entry and language changes on " + path, async (t) => {
+    const { page } = await openRoute(t, path);
+    for (const lang of ["pl", "nl", "en"]) {
+      const texts = translations[lang];
+      await page.locator('header button[lang="' + lang + '"]:visible').click();
+      await page.locator('html[lang="' + lang + '"]').waitFor();
+      assert.equal(await page.title(), title(texts));
+      assert.equal(await page.locator('meta[name="description"]').getAttribute("content"), texts[description]);
+    }
+  });
+}

@@ -39,11 +39,13 @@ export function App() {
       (item) => item.detailsUrl?.replace(/\/$/, "") === path,
     );
     const title = isHome
-      ? "React & TypeScript"
+      ? "Frontend Developer | React, TypeScript & Next.js"
       : isAbout
         ? texts.about
         : (project?.name ?? texts.notFoundTitle);
-    document.title = `${title} — Szymon Michałek`;
+    document.title = isHome
+      ? `Szymon Michałek — ${title}`
+      : `${title} — Szymon Michałek`;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
