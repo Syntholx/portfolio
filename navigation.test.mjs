@@ -739,10 +739,13 @@ for (const denied of [false, true]) {
   });
 }
 
-test("Footer lists only GitHub and LinkedIn", async (t) => {
+test("Footer includes privacy and both social profiles without CV", async (t) => {
   const { page } = await openRoute(t, "/o-mnie");
   const footer = page.getByRole("contentinfo");
+  await page.locator('header button[lang="pl"]:visible').click();
+  await footer.getByRole("link", { name: "Polityka prywatności" }).waitFor();
   assert.deepEqual(await footer.getByRole("link").allInnerTexts(), [
+    "Polityka prywatności",
     "GitHub",
     "LinkedIn",
   ]);
@@ -1025,3 +1028,31 @@ for (const [path, title, description] of [
     }
   });
 }
+
+test("Privacy notice works from the footer in all languages at 320px", async (t) => {
+  const { page } = await openRoute(t, "/");
+  await page.locator('footer a[href="/privacy"]').click();
+  await page.waitForURL("**/privacy");
+  for (const [lang, title] of [["pl", "Polityka prywatności"], ["nl", "Privacyverklaring"], ["en", "Privacy policy"]]) {
+    await page.locator('header button[lang="' + lang + '"]:visible').click();
+    await page.getByRole("heading", { name: title, level: 1 }).waitFor();
+    await page.waitForFunction((title) => document.title.startsWith(title), title);
+    assert.equal(await page.locator("html").getAttribute("lang"), lang);
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.locator("main article").evaluate(el => el.scrollWidth <= el.clientWidth));
+    await page.setViewportSize({ width: 1280, height: 800 });
+  }
+});
+
+test("Opening privacy from the form preserves the draft", async (t) => {
+  const { page } = await openRoute(t, "/");
+  const message = page.locator("#kontakt textarea");
+  await message.fill("A draft message");
+  const popup = page.waitForEvent("popup");
+  await page.locator('form a[href="/privacy"]').click();
+  const notice = await popup;
+  await notice.locator('main a[href="mailto:contact@szymon-michalek.dev"]').waitFor({ timeout: 5000 });
+  await notice.close();
+  assert.equal(await message.inputValue(), "A draft message");
+});

@@ -6,7 +6,8 @@ import { SocialLinks } from "./SocialLinks";
 import { Wave } from "./Wave";
 import { ContactForm } from "./ContactForm";
 
-const contactEmail = "contact@szymon-michalek.dev";
+import { contactEmail } from "../data/contact";
+
 export function ContactSection(props: { language: Language }) {
   const texts = translations[props.language];
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(

@@ -11,6 +11,7 @@ import {
   buttonBaseClasses,
   buttonPrimaryClasses,
 } from "../styles/buttonStyles";
+import { privacy } from "../i118n/privacy";
 import { verifyVisitor } from "../services/turnstile";
 import { sendContactMessage } from "../services/contact";
 
@@ -40,6 +41,7 @@ const initialFormData: ContactFormData = {
 };
 export function ContactForm(props: { language: Language }) {
   const texts = translations[props.language];
+  const notice = privacy[props.language];
   const [submissionStatus, setSubmissionStatus] =
     useState<SubmissionStatus>("idle");
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
@@ -217,6 +219,14 @@ export function ContactForm(props: { language: Language }) {
           />
         </div>
         <div className="sm:col-span-2">
+          <p className="mb-4 text-sm leading-relaxed text-muted">
+            {notice.summary}{" "}
+            <a href="/privacy" target="_blank" rel="noopener noreferrer"
+              className="text-primary underline underline-offset-4">
+              {notice.title}
+              <span className="sr-only"> ({notice.newTab})</span>
+            </a>
+          </p>
           <button
             className={`${buttonBaseClasses} ${buttonPrimaryClasses} w-full sm:w-auto disabled:opacity-50 disabled:cursor-wait cursor-pointer`}
             type="submit"

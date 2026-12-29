@@ -1,5 +1,11 @@
 # Historia zmian
 
+## v2.0.1 — 29.12.2026
+
+- Dodano politykę prywatności w językach polskim, niderlandzkim i angielskim oraz odnośnik w stopce.
+- Informacja przy formularzu prowadzi do polityki w nowej karcie, dzięki czemu wpisana wiadomość pozostaje w formularzu.
+- Dodano testy zmiany języka, układu przy 320 px i zachowania treści wiadomości.
+
 ## v2.0.0 — 29.12.2026
 
 - Nowa strona główna, responsywna nawigacja, motywy i widok umiejętności.
