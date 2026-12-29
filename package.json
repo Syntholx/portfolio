@@ -1,6 +1,6 @@
 {
   "name": "portfolio",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Portfolio Szymona Michałka w React i TypeScript: Luma Studio i Support Ticket Manager, języki PL/NL/EN oraz jasny i ciemny motyw.",
   "scripts": {
     "test": "npm run build && node --test portfolio.test.mjs contact-worker/index.test.mjs",

@@ -1,3 +1,5 @@
+import { PrivacyPage } from "./pages/PrivacyPage";
+import { privacy } from "./i118n/privacy";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { HomePage } from "./pages/HomePage";
@@ -33,6 +35,11 @@ export function App() {
   useEffect(() => {
     const texts = translations[language];
     const path = location.pathname.replace(/\/$/, "") || "/";
+    if (path === "/privacy") {
+      document.title = `${privacy[language].title} — Szymon Michałek`;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", privacy[language].summary);
+      return;
+    }
     const isHome = path === "/";
     const isAbout = path === "/o-mnie";
     const project = getProjects(language).find(
@@ -88,6 +95,7 @@ export function App() {
             path="/projekty/luma/"
             element={<LumaProjectPage language={language} />}
           />
+          <Route path="/privacy" element={<PrivacyPage language={language} />} />
           <Route path="*" element={<NotFoundPage language={language} />} />
         </Routes>
       </main>

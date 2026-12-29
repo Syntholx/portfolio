@@ -1,4 +1,4 @@
-# [Portfolio Szymona Michałka](https://szymon-michalek.dev/) · v2.0.0
+# [Portfolio Szymona Michałka](https://szymon-michalek.dev/) · v2.0.1
 
 Portfolio prezentuje Luma Studio i Support Ticket Manager. Każdy projekt ma własną stronę z opisem rozwiązań, odnośnikami do kodu i działającego demo. [Historia zmian](CHANGELOG.md)
 
@@ -15,7 +15,7 @@ React, TypeScript, React Router, Vite, Tailwind CSS i Motion.
 - `public/` — CV w EN i NL, zrzuty, favicon, obraz Open Graph oraz przekierowania.
 - `functions/api/contact.js` i `contact-worker/` — obsługa wiadomości na Cloudflare.
 
-Trasy obejmują `/`, `/o-mnie`, `/projekty/luma/` i `/projekty/tsm/`.
+Trasy obejmują `/`, `/o-mnie`, `/projekty/luma/`, `/projekty/tsm/` i [politykę prywatności](https://szymon-michalek.dev/privacy).
 Podglądy linków korzystają ze wspólnej angielskiej karty portfolio. React aktualizuje tytuł, opis i język po zmianie trasy lub języka.
 
 ## Uruchomienie lokalne
